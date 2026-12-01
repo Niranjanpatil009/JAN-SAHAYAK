@@ -1,0 +1,11 @@
+{% load i18n %}
+<footer class="site-footer mt-5 py-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6"><h2 class="h6 text-white">{% trans "JAN SAHAYAK" %}</h2><p class="mb-0">{% trans "A free platform to help citizens find government schemes." %}</p></div>
+      <div class="col-md-3"><h2 class="h6 text-white">{% trans "Quick links" %}</h2><ul class="list-unstyled mb-0">{% for p in footer_pages %}<li><a href="{% url p.url_name %}">{{ p.label }}</a></li>{% endfor %}</ul></div>
+      <div class="col-md-3"><h2 class="h6 text-white">{% trans "Official portals" %}</h2><ul class="list-unstyled mb-0"><li><a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">myScheme.gov.in</a></li><li><a href="https://www.india.gov.in/" target="_blank" rel="noopener">india.gov.in</a></li></ul></div>
+    </div>
+    <p class="small mt-4 pt-3 border-top border-secondary mb-0">{% trans "Jan Sahayak is an independent information platform and is not an official government website. Always confirm details on the official portal before applying." %}</p>
+  </div>
+</footer>

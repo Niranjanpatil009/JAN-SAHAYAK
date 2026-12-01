@@ -1,0 +1,2 @@
+Django>=5.2,<5.3        # 5.2 is a Long-Term-Support release (security fixes until 2028)
+python-dotenv>=1.0      # loads secrets from the .env file

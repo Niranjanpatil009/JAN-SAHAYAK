@@ -1,0 +1,36 @@
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}
+<div class="tricolor" aria-hidden="true"></div>
+<header class="site-header border-bottom bg-white sticky-top">
+  <nav class="navbar navbar-expand-lg" aria-label="{% trans 'Main navigation' %}">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home' %}">
+        {% include "partials/_logo.html" %}
+        <span><b class="brand-name">{% trans "JAN SAHAYAK" %}</b><small class="d-none d-sm-block tagline">{% trans "Government Schemes, Reaching Every Citizen." %}</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="{% trans 'Toggle navigation' %}"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-lg-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">{% trans "Home" %}</a></li>
+          {% for p in nav_main %}{% if p.slug != 'ai-assistant' %}
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == p.url_name %}active{% endif %}" href="{% url p.url_name %}">{{ p.label }}</a></li>{% endif %}{% endfor %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{% trans "Categories" %}</a>
+            <ul class="dropdown-menu">{% for p in nav_categories %}<li><a class="dropdown-item" href="{% url p.url_name %}">{{ p.title }}</a></li>{% endfor %}</ul>
+          </li>
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'ai_assistant' %}active{% endif %}" href="{% url 'ai_assistant' %}">{% trans "AI Assistant" %}</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">{{ nav_about.label }}</a></li>
+          <li class="nav-item ms-lg-2 my-2 my-lg-0"><a class="btn btn-primary btn-sm px-3" href="{% url 'login' %}">{{ nav_login.label }}</a></li>
+          <li class="nav-item ms-lg-2">
+            <form action="{% url 'set_language' %}" method="post" class="d-inline">{% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <div class="btn-group btn-group-sm" role="group" aria-label="{% trans 'Language' %}">
+                <button name="language" value="en" lang="en" class="btn btn-outline-primary {% if LANGUAGE_CODE == 'en' %}active{% endif %}" aria-pressed="{% if LANGUAGE_CODE == 'en' %}true{% else %}false{% endif %}">EN</button>
+                <button name="language" value="hi" lang="hi" class="btn btn-outline-primary {% if LANGUAGE_CODE == 'hi' %}active{% endif %}" aria-pressed="{% if LANGUAGE_CODE == 'hi' %}true{% else %}false{% endif %}">हिन्दी</button>
+              </div>
+            </form>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

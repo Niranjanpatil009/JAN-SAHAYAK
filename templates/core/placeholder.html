@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block content %}
+<section class="page-head py-4"><div class="container"><h1 class="h2 mb-0">{{ page.title }}</h1></div></section>
+<div class="container my-5"><div class="card mx-auto text-center p-4 p-md-5" style="max-width:680px">
+  <p><span class="badge rounded-pill badge-yellow">{% blocktrans with n=page.phase %}Planned for Phase {{ n }}{% endblocktrans %}</span></p>
+  <h2 class="h4">{% trans "This section is being built" %}</h2>
+  <p>{% trans "No scheme information is shown until it has been verified against official government sources." %}</p>
+  <p><a class="btn btn-primary" href="{% url 'home' %}">{% trans "Back to Home" %}</a></p>
+</div></div>
+{% endblock %}

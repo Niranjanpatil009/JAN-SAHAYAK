@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Government Schemes, Reaching Every Citizen." %}{% endblock %}
+{% block content %}
+<section class="hero text-white py-5">
+  <div class="container"><div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <h1 class="display-5 fw-bold text-white">{% trans "Discover Government Schemes You Are Eligible For" %}</h1>
+      <p class="lead">{% trans "One platform to discover Central and State Government schemes based on your age, income, occupation, education and eligibility." %}</p>
+      <div class="d-flex flex-wrap gap-3 my-4">
+        <a class="btn btn-saffron btn-lg" href="{% url 'find_schemes' %}">{% trans "CHECK MY ELIGIBILITY" %}</a>
+        <a class="btn btn-outline-light btn-lg" href="{% url 'schemes' %}">{% trans "EXPLORE ALL SCHEMES" %}</a>
+      </div>
+      <p class="hero-note small mb-0">{% trans "Jan Sahayak is being built step by step. Scheme information is shown only after it has been checked against official government sources." %}</p>
+    </div>
+    <div class="col-lg-5">
+      <svg viewBox="0 0 400 320" class="w-100" role="img" aria-label="{% trans 'Illustration of Indian citizens benefiting from welfare services' %}">
+        <circle cx="200" cy="160" r="150" fill="#ffffff14"/><circle cx="200" cy="160" r="100" fill="#ffffff14"/>
+        <rect x="120" y="205" width="160" height="14" rx="7" fill="#ff9933"/>
+        <circle cx="110" cy="130" r="24" fill="#f5c9a0"/><path d="M70 205c0-40 20-58 40-58s40 18 40 58z" fill="#ff9933"/>
+        <circle cx="200" cy="105" r="28" fill="#e3b088"/><path d="M152 205c0-50 22-72 48-72s48 22 48 72z" fill="#fff"/><path d="M185 165l15 12 15-12" stroke="#138808" stroke-width="4" fill="none"/>
+        <circle cx="290" cy="130" r="24" fill="#c98f66"/><path d="M250 205c0-40 20-58 40-58s40 18 40 58z" fill="#138808"/>
+        <circle cx="200" cy="52" r="15" fill="#ff9933"/><path d="M193 52l5 5 10-11" stroke="#fff" stroke-width="3" fill="none"/>
+      </svg>
+    </div>
+  </div></div>
+</section>
+
+<section class="py-5" id="categories"><div class="container">
+  <h2 class="text-center">{% trans "Browse by Category" %}</h2>
+  <p class="text-center text-muted mb-4">{% trans "Find schemes designed for your situation." %}</p>
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+    {% for icon, title, url_name in categories %}
+    <div class="col"><a class="card h-100 text-decoration-none cat-card" href="{% url url_name %}"><div class="card-body"><span class="fs-2 d-block mb-2" aria-hidden="true">{{ icon }}</span><h3 class="h6 mb-0">{{ title }}</h3></div></a></div>
+    {% endfor %}
+  </div>
+</div></section>
+
+<section class="py-5 bg-light"><div class="container">
+  <h2 class="text-center">{% trans "How Jan Sahayak Works" %}</h2>
+  <p class="text-center text-muted mb-4">{% trans "Five simple steps from profile to application." %}</p>
+  <ol class="row row-cols-2 row-cols-md-5 g-3 list-unstyled">
+    {% for s in steps %}<li class="col"><div class="card h-100 text-center step"><div class="card-body"><span class="step-no">{{ forloop.counter }}</span><p class="mb-0 mt-2 fw-semibold">{{ s }}</p></div></div></li>{% endfor %}
+  </ol>
+  <h3 class="h6 text-center text-muted mt-4">{% trans "Clear eligibility indicators" %}</h3>
+  <p class="text-center d-flex flex-wrap gap-2 justify-content-center">
+    <span class="badge rounded-pill badge-green">{% trans "Eligible" %}</span>
+    <span class="badge rounded-pill badge-yellow">{% trans "Possibly eligible" %}</span>
+    <span class="badge rounded-pill badge-red">{% trans "Not eligible" %}</span>
+  </p>
+</div></section>
+{% endblock %}
