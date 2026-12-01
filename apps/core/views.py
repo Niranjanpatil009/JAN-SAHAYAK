@@ -23,5 +23,5 @@ class PageView(TemplateView):
 class SchemeDetailView(TemplateView):
     template_name = "core/placeholder.html"      # replaced by the real scheme page in Phase 4
 
-    def get_context_data(self, **kw):
-        return super().get_context_data(page=SCHEME_DETAIL, slug=self.kwargs["slug"], **kw)
+    def get_context_data(self, **kw):               # kw already contains `slug` from the URL
+        return super().get_context_data(page=SCHEME_DETAIL, **kw)

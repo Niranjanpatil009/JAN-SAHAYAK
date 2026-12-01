@@ -1,5 +1,49 @@
 # JAN SAHAYAK – Project Progress
-*Government Schemes, Reaching Every Citizen.*
+*Government Schemes, Reaching Every Citizen.*  ·  Goal: a Python + AI portfolio project (Django · eligibility engine · LLM + RAG)
+
+## Roadmap status
+| # | Phase | Status |
+|---|---|---|
+| 1 | Inspect existing project, architecture report | ✅ done |
+| 2 | **Django project setup, database config, basic bilingual website** | ✅ **done (this update)** |
+| 3 | Accounts + full multi-step citizen profile (port from prototype, add new fields) | ⏳ next |
+| 4 | Scheme models, verification workflow, admin panel, first verified schemes | |
+| 5 | Pure-Python eligibility engine (GREEN / YELLOW / RED) | |
+| 6 | Search, filters, dashboard, printable report | |
+| 7 | Gemini assistant (LLM extracts facts → Python decides → LLM explains) | |
+| 8 | RAG over official PDFs (embeddings + vector DB) | |
+| 9 | Analytics (pandas / numpy) | |
+| 10 | Security hardening, CI, deployment, docs | |
+
+## Phase 2 – COMPLETE: Django foundation
+**Done**
+- Git repository with history: prototype snapshot → move to `legacy_node/` (nothing deleted) → Django skeleton → translations
+- Django 5.2 LTS project: `config/settings/{base,dev,prod}.py`, secrets via `.env`, SQLite by default, PostgreSQL selectable by environment
+- Custom `accounts.User` (e-mail login, roles citizen / reviewer / admin, preferred language) + customised Django admin
+- All **17 required pages** as routes (Home, Find, All Schemes, 7 category pages, AI Assistant, Scheme Details, Login/Registration, Citizen Dashboard, Admin Dashboard, About, Contact). Real: Home and About. Others are honest placeholders labelled with the phase that builds them
+- Bootstrap 5.3.9 vendored locally (no CDN), Jan Sahayak brand layer, responsive header with category dropdown, accessible skip-link / landmarks / focus styles
+- English ⇄ हिन्दी switch (cookie, CSRF-protected POST, open-redirect safe), 77 strings translated, `.mo` compiled and committed
+- Security: CSRF, X-Frame-Options, nosniff, prod settings (HTTPS redirect, secure cookies, HSTS) and `check --deploy` clean
+- **61 automated tests passing** + live HTTP test against the running dev server (pages, static files, language persistence, CSRF 403)
+
+**Run:** see `README.md`.  **Learning notes + interview questions:** `docs/PHASE2_LEARNING.md`.
+
+**Decisions to review**
+- Login is by **e-mail** (no username). Changing this later would need a migration.
+- Language is stored in a cookie (URLs have no `/hi/` prefix). Simple; can move to `i18n_patterns` if SEO per language matters.
+- HSTS preload defaults off (a deliberate, hard-to-undo opt-in).
+- DRF is not installed yet; it is added in Phase 6/7 when the first API appears.
+
+**Known limits**
+- Layout verified by HTML tests and live HTTP checks, **not visually in a browser** here – please open the site and report anything odd.
+- PostgreSQL config is tested for correctness only; a live PostgreSQL run needs your machine (none in my sandbox).
+- Hindi still needs native-speaker review. Login/Register, Dashboard and Admin Dashboard pages are placeholders until Phases 3–6.
+
+## Phase 3 – Proposed
+Registration & login views (Django auth, e-mail), 6-step profile (ModelForms, conditional fields from a Python spec; reuse the 38 fields, 36 districts and Hindi text from `legacy_node/public/js/profile-schema.js`), new fields from your spec (PIN code, minority, income source, dependents, percentage/CGPA, SHG, construction worker, Udyam, project cost…), consent screen, profile edit & **delete my data**, pytest suite ported from the Node tests.
+
+---
+# Archive: Node.js prototype (old "Phase 1–2", now in `legacy_node/`)
 
 ## Phase 1 – COMPLETE
 **Stack:** Node.js 22 (zero npm dependencies) · built-in SQLite (`node:sqlite`) · vanilla HTML/CSS/JS frontend.
