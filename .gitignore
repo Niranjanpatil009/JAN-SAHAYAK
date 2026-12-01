@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+*.sqlite3
+node_modules/
+staticfiles/
+.pytest_cache/
+.coverage
+legacy_node/db/*.db
+legacy_node/db/.secret
+db/*.db
+db/.secret

@@ -1,0 +1,16 @@
+{
+ "name": "jan-sahayak",
+ "version": "0.2.0",
+ "private": true,
+ "description": "Government Schemes, Reaching Every Citizen.",
+ "engines": {
+  "node": ">=22.13"
+ },
+ "scripts": {
+  "start": "node server/index.js",
+  "dev": "node --watch server/index.js",
+  "test": "node scripts/smoke-test.js",
+  "test:profile": "node scripts/profile-test.js",
+  "test:ui": "node scripts/ui-test.js"
+ }
+}
