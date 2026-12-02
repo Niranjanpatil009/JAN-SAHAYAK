@@ -40,6 +40,8 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)           # may enter the Django admin site
     date_joined = models.DateTimeField(default=timezone.now)
+    consent_at = models.DateTimeField(_("consent given at"), null=True, blank=True)
+    consent_version = models.CharField(max_length=20, blank=True)
 
     objects = UserManager()
     USERNAME_FIELD = "email"

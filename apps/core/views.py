@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.views.generic import TemplateView
 from .pages import HOME_CATEGORIES, HOW_IT_WORKS, OFFICIAL_SOURCES, SCHEME_DETAIL
 
@@ -17,7 +18,7 @@ class PageView(TemplateView):
         return [self.page.template]
 
     def get_context_data(self, **kw):
-        return super().get_context_data(page=self.page, official_sources=OFFICIAL_SOURCES, **kw)
+        return super().get_context_data(page=self.page, official_sources=OFFICIAL_SOURCES, policy_version=settings.PRIVACY_POLICY_VERSION, **kw)
 
 
 class SchemeDetailView(TemplateView):

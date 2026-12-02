@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block content %}
+<section class="page-head py-4"><div class="container"><h1 class="h2 mb-0">{{ page.title }}</h1></div></section>
+<div class="container my-5" style="max-width:820px">
+  <p>{% trans "Jan Sahayak uses the details you enter in your profile only to find government schemes you may be eligible for." %}</p>
+  <h2 class="h5 mt-4">{% trans "What we ask for" %}</h2>
+  <p>{% trans "Personal details, location, category, income, occupation, education, disability and family details that you choose to enter." %}</p>
+  <h2 class="h5 mt-4">{% trans "What we never ask for" %}</h2>
+  <p>{% trans "We never ask for your Aadhaar number, bank account number, OTP or any password except your Jan Sahayak password. For documents we only ask whether you have them." %}</p>
+  <h2 class="h5 mt-4">{% trans "Your choices" %}</h2>
+  <p>{% trans "You can edit your profile at any time, download a copy of your data, and permanently delete your account and all profile data from your dashboard." %}</p>
+  <h2 class="h5 mt-4">{% trans "Future features" %}</h2>
+  <p>{% trans "The AI assistant is not available yet. Before it is, this notice will be updated and your consent will be asked again." %}</p>
+  <p class="text-muted small">{% blocktrans with v=policy_version %}Notice version: {{ v }}{% endblocktrans %}</p>
+</div>
+{% endblock %}

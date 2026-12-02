@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Citizen Dashboard" %}{% endblock %}
+{% block content %}
+<section class="page-head py-4"><div class="container"><h1 class="h2 mb-0">{% blocktrans with name=user.full_name %}Welcome, {{ name }}{% endblocktrans %}</h1></div></section>
+<div class="container my-4"><div class="row g-4">
+  <div class="col-lg-7"><div class="card h-100 p-4">
+    <h2 class="h5">{% trans "Profile completion" %}</h2>
+    <div class="progress mb-2" role="progressbar" aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:{{ percent }}%"></div></div>
+    <p class="text-muted">{% blocktrans with d=done_count %}{{ d }} of {{ total }} steps complete{% endblocktrans %}
+      {% if profile.completed %}<span class="badge rounded-pill badge-green ms-2">{% trans "Profile complete" %}</span>{% else %}<span class="badge rounded-pill badge-yellow ms-2">{% trans "Profile incomplete" %}</span>{% endif %}</p>
+    <ul class="list-group list-group-flush mb-3">{% for s in steps %}<li class="list-group-item d-flex justify-content-between align-items-center"><a href="{% url 'profile_step' s.n %}">{{ s.n }}. {{ s.title }}</a>{% if s.done %}<span class="badge rounded-pill badge-green">✓</span>{% else %}<span class="badge rounded-pill badge-yellow">{% trans "To do" %}</span>{% endif %}</li>{% endfor %}</ul>
+    <div><a class="btn btn-saffron" href="{% url 'profile' %}">{% if profile.completed %}{% trans "Edit my profile" %}{% else %}{% trans "Continue my profile" %}{% endif %}</a></div>
+  </div></div>
+  <div class="col-lg-5">
+    <div class="card p-4 mb-4"><h2 class="h5">{% trans "Your eligibility results" %}</h2><p class="mb-0 text-muted">{% trans "Results will appear here once the eligibility engine is ready. A complete profile makes them accurate." %}</p></div>
+    <div class="card p-4"><h2 class="h5">{% trans "Account and privacy" %}</h2>
+      <p><a href="{% url 'profile_export' %}">{% trans "Download my data" %}</a></p>
+      <p class="mb-0"><a class="text-danger" href="{% url 'account_delete' %}">{% trans "Delete my account" %}</a></p></div>
+  </div>
+</div></div>
+{% endblock %}

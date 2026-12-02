@@ -1,5 +1,6 @@
 """Settings shared by every environment. Environment-specific values live in dev.py / prod.py / .env."""
 import os
+from django.contrib.messages import constants as message_constants
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -16,7 +17,7 @@ ALLOWED_HOSTS = [h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "localhost
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
-    "apps.accounts", "apps.core",
+    "apps.accounts", "apps.core", "apps.profiles",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -65,3 +66,10 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# --- authentication flow
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "dashboard"
+LOGOUT_REDIRECT_URL = "home"
+PRIVACY_POLICY_VERSION = "2026-12-01"     # bump when the privacy notice changes -> users can be asked to consent again
+MESSAGE_TAGS = {message_constants.ERROR: "danger"}     # Bootstrap calls the red alert "danger"

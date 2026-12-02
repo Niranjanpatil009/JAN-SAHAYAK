@@ -18,3 +18,15 @@ h1,h2,h3,h4,h5,h6{color:var(--navy)}
 .badge-green{background:#e8f5e6;color:var(--green);border:1px solid #b6dcb1}.badge-yellow{background:#fdf3dc;color:#8a5a00;border:1px solid #ecd391}.badge-red{background:#fbe9e7;color:var(--red);border:1px solid #efb6af}
 .site-footer{background:var(--navy);color:#cfd9ea}.site-footer a{color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- Phase 3: profile wizard ---- */
+.privacy-note{background:#e8f5e6;color:#0e5c06;border-radius:10px;padding:10px 14px;font-size:.93rem}
+.stepper{list-style:none;display:flex;gap:6px;padding:0;margin:18px 0 10px;overflow-x:auto}
+.stepper li{flex:1;min-width:0}.stepper a{display:flex;align-items:center;gap:8px;padding:6px 4px;color:#5a6678;text-decoration:none;font-size:.82rem;line-height:1.2}
+.stepper .n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid #dde4ee;font-weight:700;background:#fff}
+.stepper .cur a{color:var(--navy);font-weight:700}.stepper .cur .n{background:var(--navy);border-color:var(--navy);color:#fff}
+.stepper .done .n{background:var(--green);border-color:var(--green);color:#fff}
+.progress-bar{background:linear-gradient(90deg,var(--saffron),var(--green))}
+.doc-check{display:flex;align-items:center;gap:10px;border:1.5px solid #dde4ee;border-radius:9px;padding:10px 12px;cursor:pointer;margin:0;font-weight:500}
+.doc-check:has(input:checked){border-color:var(--green);background:#f1faf0}.doc-check input{width:20px;height:20px;flex:0 0 20px;margin:0}
+.is-invalid{border-color:#c0392b!important}
+@media(max-width:640px){.stepper .t{display:none}.stepper .cur .t{display:block}.stepper li{flex:0 0 auto}.stepper .cur{flex:1}}

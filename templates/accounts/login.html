@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Login" %}{% endblock %}
+{% block content %}
+<section class="page-head py-4"><div class="container"><h1 class="h2 mb-0">{% trans "Login" %}</h1></div></section>
+<div class="container my-5"><div class="card mx-auto p-4" style="max-width:480px">
+  <form method="post" novalidate>{% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% for field in form %}{% include "accounts/_field.html" %}{% endfor %}
+    <button class="btn btn-primary w-100">{% trans "Log in" %}</button>
+  </form>
+  <p class="text-center mt-3 mb-0">{% trans "New to Jan Sahayak?" %} <a href="{% url 'register' %}">{% trans "Create an account" %}</a></p>
+</div></div>
+{% endblock %}

@@ -36,8 +36,10 @@ PAGES = (
     Page("dashboard", _("Citizen Dashboard"), 6, "account"),
     Page("admin-dashboard", _("Admin Dashboard"), 4, "account"),
     Page("about", _("About Jan Sahayak"), 2, "info", nav=_("About Us"), template="core/about.html"),
+    Page("privacy", _("Privacy and Consent"), 3, "info", nav=_("Privacy"), template="core/privacy.html"),
     Page("contact", _("Contact and Help"), 10, "info"),
 )
+IMPLEMENTED = {"login", "dashboard"}      # served by accounts / profiles apps instead of the generic placeholder
 SCHEME_DETAIL = Page("scheme-detail", _("Scheme Details"), 4, "main")
 
 # (emoji, title, url_name) for the homepage category cards. Last three point to "all schemes" until Phase 6.

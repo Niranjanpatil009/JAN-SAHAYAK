@@ -6,8 +6,8 @@
 |---|---|---|
 | 1 | Inspect existing project, architecture report | ✅ done |
 | 2 | **Django project setup, database config, basic bilingual website** | ✅ **done (this update)** |
-| 3 | Accounts + full multi-step citizen profile (port from prototype, add new fields) | ⏳ next |
-| 4 | Scheme models, verification workflow, admin panel, first verified schemes | |
+| 3 | **Accounts + full multi-step citizen profile** | ✅ **done (this update)** |
+| 4 | Scheme models, verification workflow, admin panel, first verified schemes | ⏳ next |
 | 5 | Pure-Python eligibility engine (GREEN / YELLOW / RED) | |
 | 6 | Search, filters, dashboard, printable report | |
 | 7 | Gemini assistant (LLM extracts facts → Python decides → LLM explains) | |
@@ -39,8 +39,36 @@
 - PostgreSQL config is tested for correctness only; a live PostgreSQL run needs your machine (none in my sandbox).
 - Hindi still needs native-speaker review. Login/Register, Dashboard and Admin Dashboard pages are placeholders until Phases 3–6.
 
-## Phase 3 – Proposed
-Registration & login views (Django auth, e-mail), 6-step profile (ModelForms, conditional fields from a Python spec; reuse the 38 fields, 36 districts and Hindi text from `legacy_node/public/js/profile-schema.js`), new fields from your spec (PIN code, minority, income source, dependents, percentage/CGPA, SHG, construction worker, Udyam, project cost…), consent screen, profile edit & **delete my data**, pytest suite ported from the Node tests.
+## Phase 3 – COMPLETE: Accounts + citizen profile
+**Done**
+- Registration (name, e-mail, password with Django's 4 validators, **consent checkbox** → stores time + notice version), login by e-mail (case-insensitive), logout (POST + CSRF), open-redirect-safe `next`
+- **7-step profile wizard**, 63 questions (35 conditional, 52 required when visible): Personal · Location · Category · Income & Family · Occupation · Education · More about you (+ documents checklist)
+  - all 29 items from your first list **plus** the new ones in your Python spec: PIN code, minority community (optional), EWS certificate, income source & certificate, dependents, UDID, construction-worker registration, farmer registration & irrigation, project cost & loan need, skills / training / employment registration, course stream, institution, percentage/CGPA, admission status, current scholarship, hostel, SHG, previous benefits
+  - age auto-calculated (live in the browser, authoritative on the server); Maharashtra district list (36) with suggestions; progress stepper + bar; resume where you stopped; edit any step later
+- **Privacy:** Privacy & Consent page; never asks Aadhaar / bank numbers / OTP (a test scans for it); **Download my data** (JSON); **Delete my account** (password + confirmation → everything removed by DB cascade); staff see profiles read-only
+- All 63 labels, ~190 options, help texts, errors and pages in English + हिन्दी (432 catalog strings)
+- Reused from the Node prototype: all 37 field definitions, 36 districts/36 states, 224 Hindi strings, the test scenarios (now `tests/test_profile_flow.py`)
+
+**Quality**
+- **145 automated tests** (+1 browser-script test when Node + jsdom are installed): spec consistency, model↔spec agreement, ~490-case **Python-vs-JavaScript rule parity**, 30 browser checks, full registration journey, 27 invalid-input cases, conditional logic, XSS escaping, CSRF, access control, user isolation, export, deletion
+- Live HTTP run against the dev server: register → 7 steps → dashboard → export → Hindi → delete (0 rows left)
+- **Bug found & fixed during testing:** gettext's fuzzy matching had put 24 wrong Hindi translations (e.g. "Government employee" showed "All Government Schemes"). All fixed; two new tests prevent a repeat
+
+**Decisions to review**
+- Yes/No/Not-sure answers are stored as text codes (`yes`/`no`/`unsure`) because "Not sure" matters for the YELLOW result in Phase 5
+- Minority community is optional and explained on the form; sub-caste optional; VJNT group required for VJNT
+- District uses a text box with a suggestion list for Maharashtra (accepts only listed districts) rather than a dropdown
+- Dashboard shows an honest "eligibility results will appear once the engine is ready" card; nothing is faked
+
+**Known limits**
+- Not yet: password reset by e-mail, login rate-limiting / lockout, e-mail verification (planned for Phase 10 hardening)
+- Layout still verified by HTML/DOM tests and live HTTP checks, not in a real phone browser — please try `/profile/step/1/` on your mobile
+- Hindi needs native-speaker review (new strings especially). Admin dashboard, scheme pages, search are still placeholders
+
+**Docs:** `docs/PHASE3_LEARNING.md` (concepts + 8 interview questions) · `README.md` (run/test commands)
+
+## Phase 4 – Proposed
+Scheme database: `Scheme`, `SchemeSource`, `EligibilityRule`, `SchemeDocumentRequired`, `GuidelineDocument`; status workflow Draft → Verification Pending → Verified → Published → Closed/Archived with maker–checker (author ≠ verifier); admin panel with inline rules; audit history; scheme list/detail pages that show "Verification Pending" honestly; first 10–15 schemes entered **only after checking the official source page** (I will fetch each official page and cite it).
 
 ---
 # Archive: Node.js prototype (old "Phase 1–2", now in `legacy_node/`)

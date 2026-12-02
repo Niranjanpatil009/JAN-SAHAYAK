@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Create your account" %}{% endblock %}
+{% block content %}
+<section class="page-head py-4"><div class="container"><h1 class="h2 mb-0">{% trans "Create your account" %}</h1></div></section>
+<div class="container my-5"><div class="card mx-auto p-4" style="max-width:540px">
+  <p class="privacy-note">🔒 {% trans "We never ask for your Aadhaar number, OTP or bank details." %}</p>
+  <form method="post" novalidate>{% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}{% if field.name != 'consent' %}{% include "accounts/_field.html" %}{% endif %}{% endfor %}
+    {% url 'privacy' as privacy_url %}
+    <div class="mb-3"><div class="form-check">{{ form.consent }}
+      <label class="form-check-label" for="{{ form.consent.id_for_label }}">{% blocktrans %}I have read the <a href="{{ privacy_url }}" target="_blank">Privacy and Consent notice</a> and agree that Jan Sahayak may store the details I enter, only to find schemes for me.{% endblocktrans %}</label></div>
+      {% for e in form.consent.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</div>
+    <button class="btn btn-primary w-100">{% trans "Create account" %}</button>
+  </form>
+  <p class="text-center mt-3 mb-0">{% trans "Already registered?" %} <a href="{% url 'login' %}">{% trans "Log in" %}</a></p>
+</div></div>
+{% endblock %}

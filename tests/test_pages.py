@@ -6,7 +6,9 @@ from django.urls import reverse
 from apps.core.pages import PAGES
 
 DEVANAGARI = re.compile("[\u0900-\u097F]")
-ALL_URLS = [reverse("home")] + [reverse(p.url_name) for p in PAGES] + [reverse("scheme_detail", args=["sample-scheme"])]
+REQUIRED_17 = ["home", "find_schemes", "schemes", "student_schemes", "business_loan_schemes", "farmer_schemes", "women_child_welfare", "employment_skills",
+               "senior_citizen_schemes", "disability_social_welfare", "ai_assistant", "scheme_detail", "login", "dashboard", "admin_dashboard", "about", "contact"]
+ALL_URLS = [reverse("home")] + [reverse(p.url_name) for p in PAGES if p.slug != "dashboard"] + [reverse("scheme_detail", args=["sample-scheme"])]   # dashboard needs login: tested in test_profile_flow
 
 
 def hindi_client():
@@ -16,7 +18,8 @@ def hindi_client():
 
 
 def test_all_17_required_pages_exist():
-    assert len(ALL_URLS) == 17 and len(set(ALL_URLS)) == 17
+    for name in REQUIRED_17:
+        assert reverse(name, args=["x"] if name == "scheme_detail" else None)
 
 
 @pytest.mark.parametrize("url", ALL_URLS)

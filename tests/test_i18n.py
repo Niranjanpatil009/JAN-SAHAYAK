@@ -23,3 +23,18 @@ def test_every_page_title_and_card_has_hindi():
     with translation.override("hi"):
         hindi = [str(t) for t in texts]
     assert all(h != e for h, e in zip(hindi, english) if e not in ("Healthcare",))  # none left untranslated
+
+
+def test_no_unreviewed_fuzzy_matches_in_catalog():
+    """makemessages 'guesses' translations from similar strings (marked #| msgid). They are often WRONG; each must be reviewed and the marker removed."""
+    po = polib.pofile(str(LOCALE / "django.po"))
+    assert not [e.msgid for e in po if e.previous_msgid or "fuzzy" in e.flags]
+
+
+def test_different_english_texts_never_share_one_hindi_translation():
+    from collections import defaultdict
+    seen, allowed = defaultdict(set), {frozenset({"Full name", "full name"}), frozenset({"Email address", "email address"}),
+                                       frozenset({"Senior Citizens", "Senior citizen"}), frozenset({"Create an account", "Create account"})}
+    for e in polib.pofile(str(LOCALE / "django.po")): seen[e.msgstr].add(e.msgid)
+    dupes = [ids for ids in seen.values() if len(ids) > 1 and frozenset(ids) not in allowed]
+    assert not dupes, dupes

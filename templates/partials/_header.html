@@ -19,7 +19,12 @@
           </li>
           <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'ai_assistant' %}active{% endif %}" href="{% url 'ai_assistant' %}">{% trans "AI Assistant" %}</a></li>
           <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">{{ nav_about.label }}</a></li>
+          {% if user.is_authenticated %}
+          <li class="nav-item ms-lg-2 my-2 my-lg-0"><a class="btn btn-primary btn-sm px-3" href="{% url 'dashboard' %}">{% trans "My Dashboard" %}</a></li>
+          <li class="nav-item"><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="btn btn-link nav-link">{% trans "Logout" %}</button></form></li>
+          {% else %}
           <li class="nav-item ms-lg-2 my-2 my-lg-0"><a class="btn btn-primary btn-sm px-3" href="{% url 'login' %}">{{ nav_login.label }}</a></li>
+          {% endif %}
           <li class="nav-item ms-lg-2">
             <form action="{% url 'set_language' %}" method="post" class="d-inline">{% csrf_token %}
               <input type="hidden" name="next" value="{{ request.get_full_path }}">

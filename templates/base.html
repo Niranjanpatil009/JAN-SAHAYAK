@@ -11,8 +11,10 @@
 <body class="d-flex flex-column min-vh-100">
   <a class="visually-hidden-focusable skip-link" href="#main">{% trans "Skip to main content" %}</a>
   {% include "partials/_header.html" %}
+  {% if messages %}<div class="container mt-3">{% for m in messages %}<div class="alert alert-{{ m.level_tag|default:'info' }} mb-2" role="{% if m.level_tag == 'danger' %}alert{% else %}status{% endif %}">{{ m }}</div>{% endfor %}</div>{% endif %}
   <main id="main" class="flex-grow-1">{% block content %}{% endblock %}</main>
   {% include "partials/_footer.html" %}
   <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

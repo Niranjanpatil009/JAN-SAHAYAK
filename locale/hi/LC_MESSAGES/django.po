@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 12:00+0530\n"
+"POT-Creation-Date: 2026-12-02 06:51+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Jan Sahayak\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/admin.py:16
+#: apps/accounts/admin.py:16 apps/profiles/spec.py:47
 msgid "Personal"
 msgstr "व्यक्तिगत"
 
@@ -29,6 +29,34 @@ msgstr "पहुँच"
 #: apps/accounts/admin.py:18
 msgid "Dates"
 msgstr "तिथियाँ"
+
+#: apps/accounts/forms.py:25
+msgid "You must agree to the privacy notice to create an account."
+msgstr "खाता बनाने के लिए आपको गोपनीयता सूचना से सहमत होना होगा।"
+
+#: apps/accounts/forms.py:34 apps/profiles/spec.py:87
+msgid "Full name"
+msgstr "पूरा नाम"
+
+#: apps/accounts/forms.py:35 apps/accounts/forms.py:54
+msgid "Email address"
+msgstr "ईमेल पता"
+
+#: apps/accounts/forms.py:42
+msgid "An account with this email already exists."
+msgstr "इस ईमेल से खाता पहले से मौजूद है।"
+
+#: apps/accounts/forms.py:58
+msgid "Your password"
+msgstr "आपका पासवर्ड"
+
+#: apps/accounts/forms.py:59
+msgid "I understand this cannot be undone"
+msgstr "मैं समझता/समझती हूँ कि इसे वापस नहीं किया जा सकता"
+
+#: apps/accounts/forms.py:67
+msgid "Incorrect password."
+msgstr "पासवर्ड गलत है।"
 
 #: apps/accounts/models.py:32
 msgid "Citizen"
@@ -49,6 +77,19 @@ msgstr "ईमेल पता"
 #: apps/accounts/models.py:37
 msgid "full name"
 msgstr "पूरा नाम"
+
+#: apps/accounts/models.py:43
+msgid "consent given at"
+msgstr "सहमति देने का समय"
+
+#: apps/accounts/views.py:29
+msgid "Welcome! Please complete your profile so we can find schemes for you."
+msgstr ""
+"स्वागत है! कृपया अपनी प्रोफ़ाइल पूरी करें ताकि हम आपके लिए योजनाएँ खोज सकें।"
+
+#: apps/accounts/views.py:46
+msgid "Your account and all profile data have been permanently deleted."
+msgstr "आपका खाता और सारी प्रोफ़ाइल जानकारी स्थायी रूप से हटा दी गई है।"
 
 #: apps/core/pages.py:25
 msgid "Find My Schemes"
@@ -74,7 +115,7 @@ msgstr "व्यापार और ऋण योजनाएँ"
 msgid "Farmer Schemes"
 msgstr "किसान योजनाएँ"
 
-#: apps/core/pages.py:30 apps/core/pages.py:46
+#: apps/core/pages.py:30 apps/core/pages.py:48
 msgid "Women and Child Welfare"
 msgstr "महिला एवं बाल कल्याण"
 
@@ -106,7 +147,7 @@ msgstr "लॉगिन और रजिस्ट्रेशन"
 msgid "Login / Register"
 msgstr "लॉगिन / रजिस्टर"
 
-#: apps/core/pages.py:36
+#: apps/core/pages.py:36 templates/profiles/dashboard.html:2
 msgid "Citizen Dashboard"
 msgstr "नागरिक डैशबोर्ड"
 
@@ -122,69 +163,1264 @@ msgstr "जन सहायक के बारे में"
 msgid "About Us"
 msgstr "हमारे बारे में"
 
+#: apps/core/pages.py:39 templates/profiles/step.html:9
+msgid "Privacy and Consent"
+msgstr "गोपनीयता और सहमति"
+
 #: apps/core/pages.py:39
+msgid "Privacy"
+msgstr "गोपनीयता"
+
+#: apps/core/pages.py:40
 msgid "Contact and Help"
 msgstr "संपर्क और सहायता"
 
-#: apps/core/pages.py:41
+#: apps/core/pages.py:43
 msgid "Scheme Details"
 msgstr "योजना का विवरण"
 
-#: apps/core/pages.py:45
+#: apps/core/pages.py:47
 msgid "Students and Education"
 msgstr "छात्र और शिक्षा"
 
-#: apps/core/pages.py:45
+#: apps/core/pages.py:47
 msgid "Business and Entrepreneurship"
 msgstr "व्यापार और उद्यमिता"
 
-#: apps/core/pages.py:46
+#: apps/core/pages.py:48
 msgid "Farmers and Agriculture"
 msgstr "किसान और कृषि"
 
-#: apps/core/pages.py:47
+#: apps/core/pages.py:49
 msgid "Unemployed Youth"
 msgstr "बेरोज़गार युवा"
 
-#: apps/core/pages.py:47
+#: apps/core/pages.py:49
 msgid "Senior Citizens"
 msgstr "वरिष्ठ नागरिक"
 
-#: apps/core/pages.py:48
+#: apps/core/pages.py:50
 msgid "Disability Assistance"
 msgstr "दिव्यांग सहायता"
 
-#: apps/core/pages.py:48
+#: apps/core/pages.py:50
 msgid "Healthcare"
 msgstr "स्वास्थ्य सेवा"
 
-#: apps/core/pages.py:49
+#: apps/core/pages.py:51
 msgid "Housing"
 msgstr "आवास"
 
-#: apps/core/pages.py:49
+#: apps/core/pages.py:51
 msgid "Social Security"
 msgstr "सामाजिक सुरक्षा"
 
-#: apps/core/pages.py:51
+#: apps/core/pages.py:53
 msgid "Create Your Profile"
 msgstr "अपनी प्रोफ़ाइल बनाएँ"
 
-#: apps/core/pages.py:51
+#: apps/core/pages.py:53
 msgid "Enter Your Details"
 msgstr "अपनी जानकारी भरें"
 
-#: apps/core/pages.py:51
+#: apps/core/pages.py:53
 msgid "Check Your Eligibility"
 msgstr "अपनी पात्रता जाँचें"
 
-#: apps/core/pages.py:52
+#: apps/core/pages.py:54
 msgid "Discover Matching Schemes"
 msgstr "मेल खाती योजनाएँ देखें"
 
-#: apps/core/pages.py:52
+#: apps/core/pages.py:54
 msgid "Apply Through Official Websites"
 msgstr "सरकारी वेबसाइट से आवेदन करें"
+
+#: apps/profiles/forms.py:24
+msgid "Select…"
+msgstr "चुनें…"
+
+#: apps/profiles/forms.py:62
+msgid "Please choose a district from the list for Maharashtra."
+msgstr "कृपया महाराष्ट्र के लिए सूची में से ज़िला चुनें।"
+
+#: apps/profiles/forms.py:64
+msgid "Dependents cannot be more than the other family members."
+msgstr "आश्रितों की संख्या परिवार के अन्य सदस्यों से अधिक नहीं हो सकती।"
+
+#: apps/profiles/forms.py:67
+msgid "Choose percentage or CGPA."
+msgstr "प्रतिशत या CGPA चुनें।"
+
+#: apps/profiles/forms.py:68
+msgid "Enter your result."
+msgstr "अपना परिणाम भरें।"
+
+#: apps/profiles/forms.py:69
+msgid "CGPA cannot be more than 10."
+msgstr "CGPA 10 से अधिक नहीं हो सकता।"
+
+#: apps/profiles/models.py:32
+msgid "Date of birth cannot be in the future."
+msgstr "जन्म तिथि भविष्य की नहीं हो सकती।"
+
+#: apps/profiles/models.py:33
+msgid "Please enter a valid date of birth."
+msgstr "कृपया सही जन्म तिथि भरें।"
+
+#: apps/profiles/models.py:49
+msgid "Enter a valid 6-digit PIN code."
+msgstr "सही 6 अंकों का पिन कोड भरें।"
+
+#: apps/profiles/spec.py:47
+msgid "Location"
+msgstr "निवास स्थान"
+
+#: apps/profiles/spec.py:47
+msgid "Category"
+msgstr "वर्ग"
+
+#: apps/profiles/spec.py:47
+msgid "Income & Family"
+msgstr "आय और परिवार"
+
+#: apps/profiles/spec.py:48 apps/profiles/spec.py:122
+msgid "Occupation"
+msgstr "व्यवसाय"
+
+#: apps/profiles/spec.py:48
+msgid "Education"
+msgstr "शिक्षा"
+
+#: apps/profiles/spec.py:48
+msgid "More about you"
+msgstr "आपके बारे में और"
+
+#: apps/profiles/spec.py:50
+msgid "Yes"
+msgstr "हाँ"
+
+#: apps/profiles/spec.py:50 apps/profiles/spec.py:52 apps/profiles/spec.py:127
+msgid "No"
+msgstr "नहीं"
+
+#: apps/profiles/spec.py:51 apps/profiles/spec.py:105
+#: apps/profiles/spec.py:120
+msgid "Not sure"
+msgstr "पता नहीं"
+
+#: apps/profiles/spec.py:52
+msgid "Yes, I have it"
+msgstr "हाँ, मेरे पास है"
+
+#: apps/profiles/spec.py:52
+msgid "Applied, not received yet"
+msgstr "आवेदन किया है, अभी नहीं मिला"
+
+#: apps/profiles/spec.py:61
+msgid "Andhra Pradesh"
+msgstr "आंध्र प्रदेश"
+
+#: apps/profiles/spec.py:61
+msgid "Arunachal Pradesh"
+msgstr "अरुणाचल प्रदेश"
+
+#: apps/profiles/spec.py:61
+msgid "Assam"
+msgstr "असम"
+
+#: apps/profiles/spec.py:61
+msgid "Bihar"
+msgstr "बिहार"
+
+#: apps/profiles/spec.py:62
+msgid "Chhattisgarh"
+msgstr "छत्तीसगढ़"
+
+#: apps/profiles/spec.py:62
+msgid "Goa"
+msgstr "गोवा"
+
+#: apps/profiles/spec.py:62
+msgid "Gujarat"
+msgstr "गुजरात"
+
+#: apps/profiles/spec.py:62
+msgid "Haryana"
+msgstr "हरियाणा"
+
+#: apps/profiles/spec.py:62
+msgid "Himachal Pradesh"
+msgstr "हिमाचल प्रदेश"
+
+#: apps/profiles/spec.py:63
+msgid "Jharkhand"
+msgstr "झारखंड"
+
+#: apps/profiles/spec.py:63
+msgid "Karnataka"
+msgstr "कर्नाटक"
+
+#: apps/profiles/spec.py:63
+msgid "Kerala"
+msgstr "केरल"
+
+#: apps/profiles/spec.py:63
+msgid "Madhya Pradesh"
+msgstr "मध्य प्रदेश"
+
+#: apps/profiles/spec.py:63
+msgid "Maharashtra"
+msgstr "महाराष्ट्र"
+
+#: apps/profiles/spec.py:64
+msgid "Manipur"
+msgstr "मणिपुर"
+
+#: apps/profiles/spec.py:64
+msgid "Meghalaya"
+msgstr "मेघालय"
+
+#: apps/profiles/spec.py:64
+msgid "Mizoram"
+msgstr "मिज़ोरम"
+
+#: apps/profiles/spec.py:64
+msgid "Nagaland"
+msgstr "नागालैंड"
+
+#: apps/profiles/spec.py:64
+msgid "Odisha"
+msgstr "ओडिशा"
+
+#: apps/profiles/spec.py:64
+msgid "Punjab"
+msgstr "पंजाब"
+
+#: apps/profiles/spec.py:65
+msgid "Rajasthan"
+msgstr "राजस्थान"
+
+#: apps/profiles/spec.py:65
+msgid "Sikkim"
+msgstr "सिक्किम"
+
+#: apps/profiles/spec.py:65
+msgid "Tamil Nadu"
+msgstr "तमिलनाडु"
+
+#: apps/profiles/spec.py:65
+msgid "Telangana"
+msgstr "तेलंगाना"
+
+#: apps/profiles/spec.py:65
+msgid "Tripura"
+msgstr "त्रिपुरा"
+
+#: apps/profiles/spec.py:66
+msgid "Uttar Pradesh"
+msgstr "उत्तर प्रदेश"
+
+#: apps/profiles/spec.py:66
+msgid "Uttarakhand"
+msgstr "उत्तराखंड"
+
+#: apps/profiles/spec.py:66
+msgid "West Bengal"
+msgstr "पश्चिम बंगाल"
+
+#: apps/profiles/spec.py:67
+msgid "Andaman and Nicobar Islands"
+msgstr "अंडमान और निकोबार द्वीपसमूह"
+
+#: apps/profiles/spec.py:67
+msgid "Chandigarh"
+msgstr "चंडीगढ़"
+
+#: apps/profiles/spec.py:68
+msgid "Dadra and Nagar Haveli and Daman and Diu"
+msgstr "दादरा और नगर हवेली तथा दमन और दीव"
+
+#: apps/profiles/spec.py:68
+msgid "Delhi"
+msgstr "दिल्ली"
+
+#: apps/profiles/spec.py:69
+msgid "Jammu and Kashmir"
+msgstr "जम्मू और कश्मीर"
+
+#: apps/profiles/spec.py:69
+msgid "Ladakh"
+msgstr "लद्दाख"
+
+#: apps/profiles/spec.py:69
+msgid "Lakshadweep"
+msgstr "लक्षद्वीप"
+
+#: apps/profiles/spec.py:69
+msgid "Puducherry"
+msgstr "पुडुचेरी"
+
+#: apps/profiles/spec.py:70
+msgid "Ahilyanagar (Ahmednagar)"
+msgstr "अहिल्यानगर (अहमदनगर)"
+
+#: apps/profiles/spec.py:70
+msgid "Akola"
+msgstr "अकोला"
+
+#: apps/profiles/spec.py:70
+msgid "Amravati"
+msgstr "अमरावती"
+
+#: apps/profiles/spec.py:71
+msgid "Chhatrapati Sambhajinagar (Aurangabad)"
+msgstr "छत्रपति संभाजीनगर (औरंगाबाद)"
+
+#: apps/profiles/spec.py:71
+msgid "Beed"
+msgstr "बीड"
+
+#: apps/profiles/spec.py:71
+msgid "Bhandara"
+msgstr "भंडारा"
+
+#: apps/profiles/spec.py:71
+msgid "Buldhana"
+msgstr "बुलढाणा"
+
+#: apps/profiles/spec.py:72
+msgid "Chandrapur"
+msgstr "चंद्रपुर"
+
+#: apps/profiles/spec.py:72
+msgid "Dhule"
+msgstr "धुले"
+
+#: apps/profiles/spec.py:72
+msgid "Gadchiroli"
+msgstr "गडचिरोली"
+
+#: apps/profiles/spec.py:72
+msgid "Gondia"
+msgstr "गोंदिया"
+
+#: apps/profiles/spec.py:72
+msgid "Hingoli"
+msgstr "हिंगोली"
+
+#: apps/profiles/spec.py:72
+msgid "Jalgaon"
+msgstr "जलगाँव"
+
+#: apps/profiles/spec.py:73
+msgid "Jalna"
+msgstr "जालना"
+
+#: apps/profiles/spec.py:73
+msgid "Kolhapur"
+msgstr "कोल्हापुर"
+
+#: apps/profiles/spec.py:73
+msgid "Latur"
+msgstr "लातूर"
+
+#: apps/profiles/spec.py:73
+msgid "Mumbai City"
+msgstr "मुंबई शहर"
+
+#: apps/profiles/spec.py:73
+msgid "Mumbai Suburban"
+msgstr "मुंबई उपनगर"
+
+#: apps/profiles/spec.py:74
+msgid "Nagpur"
+msgstr "नागपुर"
+
+#: apps/profiles/spec.py:74
+msgid "Nanded"
+msgstr "नांदेड़"
+
+#: apps/profiles/spec.py:74
+msgid "Nandurbar"
+msgstr "नंदुरबार"
+
+#: apps/profiles/spec.py:74
+msgid "Nashik"
+msgstr "नाशिक"
+
+#: apps/profiles/spec.py:74
+msgid "Dharashiv (Osmanabad)"
+msgstr "धाराशिव (उस्मानाबाद)"
+
+#: apps/profiles/spec.py:75
+msgid "Palghar"
+msgstr "पालघर"
+
+#: apps/profiles/spec.py:75
+msgid "Parbhani"
+msgstr "परभणी"
+
+#: apps/profiles/spec.py:75
+msgid "Pune"
+msgstr "पुणे"
+
+#: apps/profiles/spec.py:75
+msgid "Raigad"
+msgstr "रायगढ़"
+
+#: apps/profiles/spec.py:75
+msgid "Ratnagiri"
+msgstr "रत्नागिरी"
+
+#: apps/profiles/spec.py:75
+msgid "Sangli"
+msgstr "सांगली"
+
+#: apps/profiles/spec.py:76
+msgid "Satara"
+msgstr "सातारा"
+
+#: apps/profiles/spec.py:76
+msgid "Sindhudurg"
+msgstr "सिंधुदुर्ग"
+
+#: apps/profiles/spec.py:76
+msgid "Solapur"
+msgstr "सोलापुर"
+
+#: apps/profiles/spec.py:76
+msgid "Thane"
+msgstr "ठाणे"
+
+#: apps/profiles/spec.py:76
+msgid "Wardha"
+msgstr "वर्धा"
+
+#: apps/profiles/spec.py:76
+msgid "Washim"
+msgstr "वाशिम"
+
+#: apps/profiles/spec.py:77
+msgid "Yavatmal"
+msgstr "यवतमाल"
+
+#: apps/profiles/spec.py:78
+msgid "Aadhaar card"
+msgstr "आधार कार्ड"
+
+#: apps/profiles/spec.py:78
+msgid "PAN card"
+msgstr "पैन कार्ड"
+
+#: apps/profiles/spec.py:78
+msgid "Voter ID"
+msgstr "मतदाता पहचान पत्र"
+
+#: apps/profiles/spec.py:78
+msgid "Bank account (passbook)"
+msgstr "बैंक खाता (पासबुक)"
+
+#: apps/profiles/spec.py:78
+msgid "Ration card"
+msgstr "राशन कार्ड"
+
+#: apps/profiles/spec.py:79
+msgid "Domicile certificate"
+msgstr "अधिवास (डोमिसाइल) प्रमाणपत्र"
+
+#: apps/profiles/spec.py:79
+msgid "Income certificate"
+msgstr "आय प्रमाणपत्र"
+
+#: apps/profiles/spec.py:79
+msgid "EWS certificate"
+msgstr "EWS प्रमाणपत्र"
+
+#: apps/profiles/spec.py:79
+msgid "Birth certificate / age proof"
+msgstr "जन्म प्रमाणपत्र / आयु प्रमाण"
+
+#: apps/profiles/spec.py:80
+msgid "School leaving certificate / marksheets"
+msgstr "स्कूल छोड़ने का प्रमाणपत्र / अंकपत्र"
+
+#: apps/profiles/spec.py:80
+msgid "Passport-size photo"
+msgstr "पासपोर्ट आकार का फ़ोटो"
+
+#: apps/profiles/spec.py:80
+msgid "Disability certificate / UDID card"
+msgstr "दिव्यांगता प्रमाणपत्र / UDID कार्ड"
+
+#: apps/profiles/spec.py:81
+msgid "7/12 extract / land record"
+msgstr "7/12 उतारा / भूमि अभिलेख"
+
+#: apps/profiles/spec.py:81
+msgid "Udyam / business registration"
+msgstr "उद्यम / व्यवसाय पंजीकरण"
+
+#: apps/profiles/spec.py:81
+msgid "e-Shram card"
+msgstr "ई-श्रम कार्ड"
+
+#: apps/profiles/spec.py:88
+msgid "Date of birth"
+msgstr "जन्म तिथि"
+
+#: apps/profiles/spec.py:89
+msgid "Gender"
+msgstr "लिंग"
+
+#: apps/profiles/spec.py:89
+msgid "Male"
+msgstr "पुरुष"
+
+#: apps/profiles/spec.py:89
+msgid "Female"
+msgstr "महिला"
+
+#: apps/profiles/spec.py:89 apps/profiles/spec.py:92 apps/profiles/spec.py:115
+#: apps/profiles/spec.py:122 apps/profiles/spec.py:128
+#: apps/profiles/spec.py:144
+msgid "Other"
+msgstr "अन्य"
+
+#: apps/profiles/spec.py:90
+msgid "Marital status"
+msgstr "वैवाहिक स्थिति"
+
+#: apps/profiles/spec.py:90
+msgid "Single"
+msgstr "अविवाहित"
+
+#: apps/profiles/spec.py:90
+msgid "Married"
+msgstr "विवाहित"
+
+#: apps/profiles/spec.py:90
+msgid "Widowed"
+msgstr "विधवा / विधुर"
+
+#: apps/profiles/spec.py:90
+msgid "Divorced"
+msgstr "तलाकशुदा"
+
+#: apps/profiles/spec.py:90
+msgid "Separated / deserted"
+msgstr "अलग रह रहे / परित्यक्त"
+
+#: apps/profiles/spec.py:91
+msgid "Do you have a disability?"
+msgstr "क्या आप दिव्यांग हैं?"
+
+#: apps/profiles/spec.py:92
+msgid "Type of disability"
+msgstr "दिव्यांगता का प्रकार"
+
+#: apps/profiles/spec.py:92
+msgid "Visual impairment"
+msgstr "दृष्टि दिव्यांगता"
+
+#: apps/profiles/spec.py:92
+msgid "Hearing impairment"
+msgstr "श्रवण दिव्यांगता"
+
+#: apps/profiles/spec.py:92
+msgid "Locomotor disability"
+msgstr "चलने-फिरने की दिव्यांगता"
+
+#: apps/profiles/spec.py:92
+msgid "Intellectual disability"
+msgstr "बौद्धिक दिव्यांगता"
+
+#: apps/profiles/spec.py:92
+msgid "Mental illness"
+msgstr "मानसिक रोग"
+
+#: apps/profiles/spec.py:92
+msgid "Multiple disabilities"
+msgstr "बहु-दिव्यांगता"
+
+#: apps/profiles/spec.py:93
+msgid "Disability percentage"
+msgstr "दिव्यांगता प्रतिशत"
+
+#: apps/profiles/spec.py:93
+msgid "As written on your disability certificate (1–100)."
+msgstr "जैसा आपके दिव्यांगता प्रमाणपत्र में लिखा है (1–100)।"
+
+#: apps/profiles/spec.py:94
+msgid "Do you have a disability certificate / UDID card?"
+msgstr "क्या आपके पास दिव्यांगता प्रमाणपत्र / UDID कार्ड है?"
+
+#: apps/profiles/spec.py:96
+msgid "State / Union Territory"
+msgstr "राज्य / केंद्र शासित प्रदेश"
+
+#: apps/profiles/spec.py:97
+msgid "District"
+msgstr "ज़िला"
+
+#: apps/profiles/spec.py:98
+msgid "Taluka / Tehsil"
+msgstr "तालुका / तहसील"
+
+#: apps/profiles/spec.py:99
+msgid "Village / City / Town"
+msgstr "गाँव / शहर / कस्बा"
+
+#: apps/profiles/spec.py:100
+msgid "PIN code"
+msgstr "पिन कोड"
+
+#: apps/profiles/spec.py:100
+msgid "6-digit postal code."
+msgstr "6 अंकों का डाक पिन कोड।"
+
+#: apps/profiles/spec.py:101
+msgid "Do you live in a rural or urban area?"
+msgstr "आप ग्रामीण या शहरी क्षेत्र में रहते हैं?"
+
+#: apps/profiles/spec.py:101
+msgid "Rural"
+msgstr "ग्रामीण"
+
+#: apps/profiles/spec.py:101
+msgid "Urban"
+msgstr "शहरी"
+
+#: apps/profiles/spec.py:102
+msgid "Are you a domicile of Maharashtra?"
+msgstr "क्या आप महाराष्ट्र के अधिवासी (डोमिसाइल) हैं?"
+
+#: apps/profiles/spec.py:102
+msgid ""
+"Schemes define domicile differently. Choose \"Not sure\" if you are unsure."
+msgstr ""
+"योजनाओं में अधिवास की शर्तें अलग होती हैं। पक्का न हो तो \"पता नहीं\" चुनें।"
+
+#: apps/profiles/spec.py:104
+msgid "Caste category"
+msgstr "जाति वर्ग"
+
+#: apps/profiles/spec.py:104
+msgid "General / Open"
+msgstr "सामान्य / खुला"
+
+#: apps/profiles/spec.py:104
+msgid "SC (Scheduled Caste)"
+msgstr "अनुसूचित जाति (SC)"
+
+#: apps/profiles/spec.py:104
+msgid "ST (Scheduled Tribe)"
+msgstr "अनुसूचित जनजाति (ST)"
+
+#: apps/profiles/spec.py:104
+msgid "OBC (Other Backward Class)"
+msgstr "अन्य पिछड़ा वर्ग (OBC)"
+
+#: apps/profiles/spec.py:104
+msgid "VJNT (Vimukta Jati / Nomadic Tribes)"
+msgstr "विमुक्त जाति एवं घुमंतू जनजाति (VJNT)"
+
+#: apps/profiles/spec.py:104
+msgid "SBC (Special Backward Class)"
+msgstr "विशेष पिछड़ा वर्ग (SBC)"
+
+#: apps/profiles/spec.py:104
+msgid "SEBC (Socially & Educationally Backward Class)"
+msgstr "सामाजिक एवं शैक्षिक पिछड़ा वर्ग (SEBC)"
+
+#: apps/profiles/spec.py:104
+msgid "EWS (Economically Weaker Section)"
+msgstr "आर्थिक रूप से कमज़ोर वर्ग (EWS)"
+
+#: apps/profiles/spec.py:104
+msgid "Other / prefer not to say"
+msgstr "अन्य / बताना नहीं चाहते"
+
+#: apps/profiles/spec.py:105
+msgid "VJNT group"
+msgstr "VJNT समूह"
+
+#: apps/profiles/spec.py:105
+msgid "VJ (A)"
+msgstr "VJ (A)"
+
+#: apps/profiles/spec.py:105
+msgid "NT (B)"
+msgstr "NT (B)"
+
+#: apps/profiles/spec.py:105
+msgid "NT (C)"
+msgstr "NT (C)"
+
+#: apps/profiles/spec.py:105
+msgid "NT (D)"
+msgstr "NT (D)"
+
+#: apps/profiles/spec.py:106
+msgid "Sub-caste (optional)"
+msgstr "उप-जाति (वैकल्पिक)"
+
+#: apps/profiles/spec.py:106
+msgid "Write it exactly as on your caste certificate, if you have one."
+msgstr "यदि जाति प्रमाणपत्र है तो उसमें लिखे अनुसार भरें।"
+
+#: apps/profiles/spec.py:107
+msgid "Religious minority community (optional)"
+msgstr "धार्मिक अल्पसंख्यक समुदाय (वैकल्पिक)"
+
+#: apps/profiles/spec.py:107
+msgid ""
+"Some scholarships are meant for notified minority communities. Leave blank "
+"if you prefer not to say."
+msgstr ""
+"कुछ छात्रवृत्तियाँ अधिसूचित अल्पसंख्यक समुदायों के लिए होती हैं। बताना न "
+"चाहें तो खाली छोड़ें।"
+
+#: apps/profiles/spec.py:107
+msgid "Not a minority community"
+msgstr "अल्पसंख्यक समुदाय नहीं"
+
+#: apps/profiles/spec.py:107
+msgid "Muslim"
+msgstr "मुस्लिम"
+
+#: apps/profiles/spec.py:107
+msgid "Christian"
+msgstr "ईसाई"
+
+#: apps/profiles/spec.py:107
+msgid "Sikh"
+msgstr "सिख"
+
+#: apps/profiles/spec.py:107
+msgid "Buddhist"
+msgstr "बौद्ध"
+
+#: apps/profiles/spec.py:107
+msgid "Jain"
+msgstr "जैन"
+
+#: apps/profiles/spec.py:107
+msgid "Parsi (Zoroastrian)"
+msgstr "पारसी (ज़रथुस्त्री)"
+
+#: apps/profiles/spec.py:108
+msgid "Do you have a Caste Certificate?"
+msgstr "क्या आपके पास जाति प्रमाणपत्र है?"
+
+#: apps/profiles/spec.py:109
+msgid "Do you have a Caste Validity Certificate?"
+msgstr "क्या आपके पास जाति वैधता प्रमाणपत्र है?"
+
+#: apps/profiles/spec.py:110
+msgid "Do you have a Non-Creamy Layer Certificate?"
+msgstr "क्या आपके पास नॉन-क्रीमी लेयर प्रमाणपत्र है?"
+
+#: apps/profiles/spec.py:111
+msgid "Do you have an EWS Certificate?"
+msgstr "क्या आपके पास EWS प्रमाणपत्र है?"
+
+#: apps/profiles/spec.py:113
+msgid "Annual family income (₹)"
+msgstr "वार्षिक पारिवारिक आय (₹)"
+
+#: apps/profiles/spec.py:113
+msgid "Total yearly income of all family members, in rupees."
+msgstr "परिवार के सभी सदस्यों की कुल वार्षिक आय, रुपयों में।"
+
+#: apps/profiles/spec.py:114
+msgid "Your monthly personal income (₹)"
+msgstr "आपकी मासिक व्यक्तिगत आय (₹)"
+
+#: apps/profiles/spec.py:114
+msgid "Enter 0 if you have no income."
+msgstr "आय न हो तो 0 भरें।"
+
+#: apps/profiles/spec.py:115
+msgid "Main source of income"
+msgstr "आय का मुख्य स्रोत"
+
+#: apps/profiles/spec.py:115
+msgid "Agriculture"
+msgstr "कृषि"
+
+#: apps/profiles/spec.py:115
+msgid "Wages / labour"
+msgstr "मज़दूरी / श्रम"
+
+#: apps/profiles/spec.py:115
+msgid "Salary"
+msgstr "वेतन"
+
+#: apps/profiles/spec.py:115
+msgid "Business / self-employment"
+msgstr "व्यवसाय / स्वरोज़गार"
+
+#: apps/profiles/spec.py:115
+msgid "Pension"
+msgstr "पेंशन"
+
+#: apps/profiles/spec.py:115
+msgid "No income"
+msgstr "कोई आय नहीं"
+
+#: apps/profiles/spec.py:116
+msgid "Do you have an Income Certificate?"
+msgstr "क्या आपके पास आय प्रमाणपत्र है?"
+
+#: apps/profiles/spec.py:117
+msgid "Number of family members"
+msgstr "परिवार के सदस्यों की संख्या"
+
+#: apps/profiles/spec.py:118
+msgid "Number of dependents"
+msgstr "आश्रितों की संख्या"
+
+#: apps/profiles/spec.py:118
+msgid "Family members who depend on you financially."
+msgstr "परिवार के वे सदस्य जो आर्थिक रूप से आप पर निर्भर हैं।"
+
+#: apps/profiles/spec.py:119
+msgid "Is your family Below Poverty Line (BPL)?"
+msgstr "क्या आपका परिवार गरीबी रेखा से नीचे (BPL) है?"
+
+#: apps/profiles/spec.py:120
+msgid "Ration card category"
+msgstr "राशन कार्ड श्रेणी"
+
+#: apps/profiles/spec.py:120
+msgid "Choose as printed on your ration card."
+msgstr "जैसा आपके राशन कार्ड पर लिखा है वैसा चुनें।"
+
+#: apps/profiles/spec.py:120
+msgid "No ration card"
+msgstr "राशन कार्ड नहीं है"
+
+#: apps/profiles/spec.py:120
+msgid "Antyodaya (AAY)"
+msgstr "अंत्योदय (AAY)"
+
+#: apps/profiles/spec.py:120
+msgid "Priority Household (PHH) / BPL"
+msgstr "प्राथमिकता परिवार (PHH) / BPL"
+
+#: apps/profiles/spec.py:120
+msgid "APL – Saffron"
+msgstr "APL – केसरी"
+
+#: apps/profiles/spec.py:120
+msgid "APL – White"
+msgstr "APL – सफेद"
+
+#: apps/profiles/spec.py:122
+msgid "Student"
+msgstr "विद्यार्थी"
+
+#: apps/profiles/spec.py:122
+msgid "Farmer"
+msgstr "किसान"
+
+#: apps/profiles/spec.py:122
+msgid "Agricultural labourer"
+msgstr "खेतिहर मज़दूर"
+
+#: apps/profiles/spec.py:122
+msgid "Unemployed / job seeker"
+msgstr "बेरोज़गार / नौकरी की तलाश में"
+
+#: apps/profiles/spec.py:122
+msgid "Business owner"
+msgstr "व्यवसाय के मालिक"
+
+#: apps/profiles/spec.py:122
+msgid "Self-employed"
+msgstr "स्वरोज़गार"
+
+#: apps/profiles/spec.py:122
+msgid "Private sector employee"
+msgstr "निजी क्षेत्र कर्मचारी"
+
+#: apps/profiles/spec.py:122
+msgid "Government employee"
+msgstr "सरकारी कर्मचारी"
+
+#: apps/profiles/spec.py:122
+msgid "Daily wage worker"
+msgstr "दिहाड़ी मज़दूर"
+
+#: apps/profiles/spec.py:122
+msgid "Homemaker"
+msgstr "गृहिणी / गृहस्थ"
+
+#: apps/profiles/spec.py:122
+msgid "Construction worker"
+msgstr "निर्माण श्रमिक"
+
+#: apps/profiles/spec.py:122
+msgid "Artisan / craftsperson"
+msgstr "कारीगर / शिल्पकार"
+
+#: apps/profiles/spec.py:122
+msgid "Senior citizen"
+msgstr "वरिष्ठ नागरिक"
+
+#: apps/profiles/spec.py:122
+msgid "Pensioner"
+msgstr "पेंशनभोगी"
+
+#: apps/profiles/spec.py:123
+msgid "Agricultural land"
+msgstr "कृषि भूमि"
+
+#: apps/profiles/spec.py:123
+msgid "I own land"
+msgstr "मेरी अपनी ज़मीन है"
+
+#: apps/profiles/spec.py:123
+msgid "Tenant / leased land"
+msgstr "किराए / पट्टे की ज़मीन"
+
+#: apps/profiles/spec.py:123
+msgid "Sharecropper"
+msgstr "बटाईदार"
+
+#: apps/profiles/spec.py:123
+msgid "No land (landless)"
+msgstr "भूमिहीन"
+
+#: apps/profiles/spec.py:124
+msgid "Land area (acres)"
+msgstr "भूमि क्षेत्र (एकड़)"
+
+#: apps/profiles/spec.py:124
+msgid "1 hectare ≈ 2.47 acres. 1 acre = 40 guntha."
+msgstr "1 हेक्टेयर ≈ 2.47 एकड़। 1 एकड़ = 40 गुंठा।"
+
+#: apps/profiles/spec.py:125
+msgid "Irrigation"
+msgstr "सिंचाई"
+
+#: apps/profiles/spec.py:125
+msgid "Irrigated"
+msgstr "सिंचित"
+
+#: apps/profiles/spec.py:125
+msgid "Rain-fed"
+msgstr "वर्षा आधारित"
+
+#: apps/profiles/spec.py:125
+msgid "Both"
+msgstr "दोनों"
+
+#: apps/profiles/spec.py:126
+msgid "Do you have an official farmer registration / farmer ID?"
+msgstr "क्या आपके पास आधिकारिक किसान पंजीकरण / किसान आईडी है?"
+
+#: apps/profiles/spec.py:127
+msgid "Do you run a business?"
+msgstr "क्या आप कोई व्यवसाय चलाते हैं?"
+
+#: apps/profiles/spec.py:127
+msgid "Yes, I run a business"
+msgstr "हाँ, मेरा व्यवसाय है"
+
+#: apps/profiles/spec.py:127
+msgid "Planning to start one"
+msgstr "शुरू करने की योजना है"
+
+#: apps/profiles/spec.py:128
+msgid "Type of business (current or planned)"
+msgstr "व्यवसाय का प्रकार (वर्तमान या प्रस्तावित)"
+
+#: apps/profiles/spec.py:128
+msgid "Manufacturing"
+msgstr "विनिर्माण"
+
+#: apps/profiles/spec.py:128
+msgid "Trade / shop"
+msgstr "व्यापार / दुकान"
+
+#: apps/profiles/spec.py:128
+msgid "Services"
+msgstr "सेवाएँ"
+
+#: apps/profiles/spec.py:128
+msgid "Agriculture-allied (dairy, poultry…)"
+msgstr "कृषि-संबंधी (डेयरी, पोल्ट्री आदि)"
+
+#: apps/profiles/spec.py:128
+msgid "Food / hospitality"
+msgstr "खाद्य / होटल"
+
+#: apps/profiles/spec.py:129
+msgid "Business registration"
+msgstr "व्यवसाय पंजीकरण"
+
+#: apps/profiles/spec.py:129
+msgid "Udyam registered"
+msgstr "उद्यम पंजीकृत"
+
+#: apps/profiles/spec.py:129
+msgid "GST only"
+msgstr "केवल GST"
+
+#: apps/profiles/spec.py:129
+msgid "Shop Act / local licence"
+msgstr "शॉप एक्ट / स्थानीय लाइसेंस"
+
+#: apps/profiles/spec.py:129
+msgid "Not registered"
+msgstr "पंजीकृत नहीं"
+
+#: apps/profiles/spec.py:130
+msgid "Years in business"
+msgstr "व्यवसाय के वर्ष"
+
+#: apps/profiles/spec.py:131
+msgid "Number of employees"
+msgstr "कर्मचारियों की संख्या"
+
+#: apps/profiles/spec.py:131
+msgid "Enter 0 if you work alone."
+msgstr "अकेले काम करते हैं तो 0 भरें।"
+
+#: apps/profiles/spec.py:132
+msgid "Estimated project cost (₹, optional)"
+msgstr "अनुमानित परियोजना लागत (₹, वैकल्पिक)"
+
+#: apps/profiles/spec.py:133
+msgid "Loan amount you need (₹, optional)"
+msgstr "आपको आवश्यक ऋण राशि (₹, वैकल्पिक)"
+
+#: apps/profiles/spec.py:134
+msgid ""
+"Are you registered as a construction worker with the state welfare board?"
+msgstr "क्या आप राज्य कल्याण बोर्ड में निर्माण श्रमिक के रूप में पंजीकृत हैं?"
+
+#: apps/profiles/spec.py:135
+msgid "Skill training"
+msgstr "कौशल प्रशिक्षण"
+
+#: apps/profiles/spec.py:135
+msgid "No formal training"
+msgstr "कोई औपचारिक प्रशिक्षण नहीं"
+
+#: apps/profiles/spec.py:135
+msgid "Currently in training"
+msgstr "अभी प्रशिक्षण ले रहे हैं"
+
+#: apps/profiles/spec.py:135
+msgid "Completed certified training"
+msgstr "प्रमाणित प्रशिक्षण पूरा किया"
+
+#: apps/profiles/spec.py:136
+msgid "Registered on an official employment portal / exchange?"
+msgstr "क्या आप किसी सरकारी रोज़गार पोर्टल / एक्सचेंज पर पंजीकृत हैं?"
+
+#: apps/profiles/spec.py:137
+msgid "Your skills (optional)"
+msgstr "आपके कौशल (वैकल्पिक)"
+
+#: apps/profiles/spec.py:137
+msgid "For example: tailoring, welding, computer basics."
+msgstr "जैसे: सिलाई, वेल्डिंग, कंप्यूटर की बुनियादी जानकारी।"
+
+#: apps/profiles/spec.py:139
+msgid "Highest education completed"
+msgstr "पूर्ण की गई उच्चतम शिक्षा"
+
+#: apps/profiles/spec.py:139
+msgid "No formal education"
+msgstr "कोई औपचारिक शिक्षा नहीं"
+
+#: apps/profiles/spec.py:139
+msgid "Below 10th"
+msgstr "10वीं से कम"
+
+#: apps/profiles/spec.py:139
+msgid "10th pass (SSC)"
+msgstr "10वीं पास (SSC)"
+
+#: apps/profiles/spec.py:139
+msgid "12th pass (HSC)"
+msgstr "12वीं पास (HSC)"
+
+#: apps/profiles/spec.py:139
+msgid "ITI / certificate course"
+msgstr "आईटीआई / प्रमाणपत्र पाठ्यक्रम"
+
+#: apps/profiles/spec.py:139
+msgid "Diploma"
+msgstr "डिप्लोमा"
+
+#: apps/profiles/spec.py:139
+msgid "Graduate (Bachelor’s)"
+msgstr "स्नातक"
+
+#: apps/profiles/spec.py:139
+msgid "Postgraduate (Master’s)"
+msgstr "स्नातकोत्तर"
+
+#: apps/profiles/spec.py:139
+msgid "Doctorate (PhD)"
+msgstr "डॉक्टरेट (PhD)"
+
+#: apps/profiles/spec.py:140
+msgid "Are you currently studying?"
+msgstr "क्या आप अभी पढ़ाई कर रहे हैं?"
+
+#: apps/profiles/spec.py:141
+msgid "Current course / class"
+msgstr "वर्तमान पाठ्यक्रम / कक्षा"
+
+#: apps/profiles/spec.py:141
+msgid "For example: 11th Science, B.Sc., ITI Electrician, MBA."
+msgstr "जैसे: 11वीं विज्ञान, B.Sc., ITI इलेक्ट्रीशियन, MBA।"
+
+#: apps/profiles/spec.py:142
+msgid "Stream / specialisation (optional)"
+msgstr "शाखा / विशेषज्ञता (वैकल्पिक)"
+
+#: apps/profiles/spec.py:143
+msgid "Name of college / institution"
+msgstr "कॉलेज / संस्था का नाम"
+
+#: apps/profiles/spec.py:144
+msgid "Type of college / institution"
+msgstr "कॉलेज / संस्था का प्रकार"
+
+#: apps/profiles/spec.py:144
+msgid "Government"
+msgstr "सरकारी"
+
+#: apps/profiles/spec.py:144
+msgid "Government-aided"
+msgstr "सरकारी अनुदानित"
+
+#: apps/profiles/spec.py:144
+msgid "Private (unaided)"
+msgstr "निजी (विनाअनुदानित)"
+
+#: apps/profiles/spec.py:144
+msgid "University department / deemed"
+msgstr "विश्वविद्यालय विभाग / डीम्ड"
+
+#: apps/profiles/spec.py:145
+msgid "Current year of study"
+msgstr "वर्तमान अध्ययन वर्ष"
+
+#: apps/profiles/spec.py:145
+msgid "1st year"
+msgstr "पहला वर्ष"
+
+#: apps/profiles/spec.py:145
+msgid "2nd year"
+msgstr "दूसरा वर्ष"
+
+#: apps/profiles/spec.py:145
+msgid "3rd year"
+msgstr "तीसरा वर्ष"
+
+#: apps/profiles/spec.py:145
+msgid "4th year"
+msgstr "चौथा वर्ष"
+
+#: apps/profiles/spec.py:145
+msgid "5th year"
+msgstr "पाँचवाँ वर्ष"
+
+#: apps/profiles/spec.py:145
+msgid "6th year or above"
+msgstr "छठा वर्ष या अधिक"
+
+#: apps/profiles/spec.py:146
+msgid "Admission status"
+msgstr "प्रवेश की स्थिति"
+
+#: apps/profiles/spec.py:146
+msgid "Admission confirmed"
+msgstr "प्रवेश पक्का हो गया"
+
+#: apps/profiles/spec.py:146
+msgid "Applied, result awaited"
+msgstr "आवेदन किया, परिणाम की प्रतीक्षा"
+
+#: apps/profiles/spec.py:146
+msgid "Not yet applied"
+msgstr "अभी आवेदन नहीं किया"
+
+#: apps/profiles/spec.py:147
+msgid "Are you currently receiving a scholarship?"
+msgstr "क्या आपको अभी कोई छात्रवृत्ति मिल रही है?"
+
+#: apps/profiles/spec.py:148
+msgid "Hostel status"
+msgstr "छात्रावास की स्थिति"
+
+#: apps/profiles/spec.py:148
+msgid "Staying in a hostel"
+msgstr "छात्रावास में रहते हैं"
+
+#: apps/profiles/spec.py:148
+msgid "Day scholar (living at home)"
+msgstr "डे स्कॉलर (घर पर रहते हैं)"
+
+#: apps/profiles/spec.py:148
+msgid "Staying in a rented room / PG"
+msgstr "किराए के कमरे / पीजी में रहते हैं"
+
+#: apps/profiles/spec.py:149
+msgid "Last exam result type (optional)"
+msgstr "पिछली परीक्षा का परिणाम प्रकार (वैकल्पिक)"
+
+#: apps/profiles/spec.py:149
+msgid "Percentage"
+msgstr "प्रतिशत"
+
+#: apps/profiles/spec.py:149
+msgid "CGPA (out of 10)"
+msgstr "CGPA (10 में से)"
+
+#: apps/profiles/spec.py:150
+msgid "Last exam result (optional)"
+msgstr "पिछली परीक्षा का परिणाम (वैकल्पिक)"
+
+#: apps/profiles/spec.py:152
+msgid "Are you a member of a Self Help Group (SHG)?"
+msgstr "क्या आप किसी स्वयं सहायता समूह (SHG) के सदस्य हैं?"
+
+#: apps/profiles/spec.py:153
+msgid "Have you received any government scheme benefit before?"
+msgstr "क्या आपको पहले किसी सरकारी योजना का लाभ मिला है?"
+
+#: apps/profiles/spec.py:154
+msgid "Which scheme(s)? (optional)"
+msgstr "कौन-सी योजना / योजनाएँ? (वैकल्पिक)"
+
+#: apps/profiles/spec.py:155
+msgid "Documents I currently have"
+msgstr "मेरे पास मौजूद दस्तावेज़"
+
+#: apps/profiles/spec.py:155
+msgid ""
+"Tick what you have. We only ask whether you have a document, never its "
+"number."
+msgstr ""
+"जो दस्तावेज़ आपके पास हैं उन्हें चुनें। हम केवल यह पूछते हैं कि दस्तावेज़ है"
+" या नहीं, उसका नंबर कभी नहीं।"
+
+#: apps/profiles/views.py:47
+msgid "Your profile is complete."
+msgstr "आपकी प्रोफ़ाइल पूरी हो गई है।"
+
+#: apps/profiles/views.py:47
+msgid ""
+"Saved. Some required answers are still missing - see the checklist below."
+msgstr "सहेज लिया गया। कुछ आवश्यक उत्तर अभी बाकी हैं - नीचे की सूची देखें।"
 
 #: templates/404.html:2 templates/404.html:3
 msgid "Page not found"
@@ -197,6 +1433,71 @@ msgstr "आप जो पेज खोज रहे हैं वह मौज�
 #: templates/404.html:3 templates/core/placeholder.html:9
 msgid "Back to Home"
 msgstr "होम पर वापस जाएँ"
+
+#: templates/accounts/delete_account.html:2
+#: templates/accounts/delete_account.html:4
+#: templates/profiles/dashboard.html:18
+msgid "Delete my account"
+msgstr "मेरा खाता हटाएँ"
+
+#: templates/accounts/delete_account.html:6
+msgid ""
+"This permanently deletes your account and all your profile data. It cannot "
+"be undone."
+msgstr ""
+"इससे आपका खाता और सारी प्रोफ़ाइल जानकारी स्थायी रूप से हट जाएगी। इसे वापस "
+"नहीं किया जा सकता।"
+
+#: templates/accounts/delete_account.html:9
+msgid "Delete permanently"
+msgstr "स्थायी रूप से हटाएँ"
+
+#: templates/accounts/delete_account.html:9
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: templates/accounts/login.html:2 templates/accounts/login.html:4
+msgid "Login"
+msgstr "लॉगिन"
+
+#: templates/accounts/login.html:10 templates/accounts/register.html:16
+msgid "Log in"
+msgstr "लॉग इन करें"
+
+#: templates/accounts/login.html:12
+msgid "New to Jan Sahayak?"
+msgstr "जन सहायक पर नए हैं?"
+
+#: templates/accounts/login.html:12
+msgid "Create an account"
+msgstr "खाता बनाएँ"
+
+#: templates/accounts/register.html:2 templates/accounts/register.html:4
+msgid "Create your account"
+msgstr "अपना खाता बनाएँ"
+
+#: templates/accounts/register.html:6 templates/profiles/step.html:9
+msgid "We never ask for your Aadhaar number, OTP or bank details."
+msgstr "हम आपसे आधार नंबर, OTP या बैंक विवरण कभी नहीं माँगते।"
+
+#: templates/accounts/register.html:12
+#, python-format
+msgid ""
+"I have read the <a href=\"%(privacy_url)s\" target=\"_blank\">Privacy and "
+"Consent notice</a> and agree that Jan Sahayak may store the details I enter,"
+" only to find schemes for me."
+msgstr ""
+"मैंने <a href=\"%(privacy_url)s\" target=\"_blank\">गोपनीयता और सहमति "
+"सूचना</a> पढ़ ली है और सहमत हूँ कि जन सहायक मेरी दी गई जानकारी केवल मेरे लिए"
+" योजनाएँ खोजने हेतु सहेज सकता है।"
+
+#: templates/accounts/register.html:14
+msgid "Create account"
+msgstr "खाता बनाएँ"
+
+#: templates/accounts/register.html:16
+msgid "Already registered?"
+msgstr "पहले से रजिस्टर हैं?"
 
 #: templates/base.html:6 templates/partials/_footer.html:5
 #: templates/partials/_header.html:8
@@ -316,6 +1617,70 @@ msgstr ""
 "जब तक योजना की जानकारी सरकारी स्रोतों से सत्यापित नहीं हो जाती, उसे यहाँ "
 "नहीं दिखाया जाएगा।"
 
+#: templates/core/privacy.html:6
+msgid ""
+"Jan Sahayak uses the details you enter in your profile only to find "
+"government schemes you may be eligible for."
+msgstr ""
+"जन सहायक आपकी प्रोफ़ाइल में दी गई जानकारी का उपयोग केवल उन सरकारी योजनाओं को"
+" खोजने के लिए करता है जिनके आप पात्र हो सकते हैं।"
+
+#: templates/core/privacy.html:7
+msgid "What we ask for"
+msgstr "हम क्या पूछते हैं"
+
+#: templates/core/privacy.html:8
+msgid ""
+"Personal details, location, category, income, occupation, education, "
+"disability and family details that you choose to enter."
+msgstr ""
+"व्यक्तिगत विवरण, निवास स्थान, वर्ग, आय, व्यवसाय, शिक्षा, दिव्यांगता और "
+"परिवार की वह जानकारी जो आप स्वयं भरना चुनते हैं।"
+
+#: templates/core/privacy.html:9
+msgid "What we never ask for"
+msgstr "हम क्या कभी नहीं पूछते"
+
+#: templates/core/privacy.html:10
+msgid ""
+"We never ask for your Aadhaar number, bank account number, OTP or any "
+"password except your Jan Sahayak password. For documents we only ask whether"
+" you have them."
+msgstr ""
+"हम आपसे आधार नंबर, बैंक खाता संख्या, OTP या आपके जन सहायक पासवर्ड के अलावा "
+"कोई भी पासवर्ड कभी नहीं माँगते। दस्तावेज़ों के बारे में हम केवल यह पूछते हैं"
+" कि वे आपके पास हैं या नहीं।"
+
+#: templates/core/privacy.html:11
+msgid "Your choices"
+msgstr "आपके विकल्प"
+
+#: templates/core/privacy.html:12
+msgid ""
+"You can edit your profile at any time, download a copy of your data, and "
+"permanently delete your account and all profile data from your dashboard."
+msgstr ""
+"आप अपने डैशबोर्ड से कभी भी अपनी प्रोफ़ाइल बदल सकते हैं, अपनी जानकारी की "
+"प्रति डाउनलोड कर सकते हैं, और अपना खाता तथा सारी प्रोफ़ाइल जानकारी स्थायी "
+"रूप से हटा सकते हैं।"
+
+#: templates/core/privacy.html:13
+msgid "Future features"
+msgstr "आगे की सुविधाएँ"
+
+#: templates/core/privacy.html:14
+msgid ""
+"The AI assistant is not available yet. Before it is, this notice will be "
+"updated and your consent will be asked again."
+msgstr ""
+"एआई सहायक अभी उपलब्ध नहीं है। उसके आने से पहले यह सूचना अपडेट की जाएगी और "
+"आपकी सहमति दोबारा ली जाएगी।"
+
+#: templates/core/privacy.html:15
+#, python-format
+msgid "Notice version: %(v)s"
+msgstr "सूचना संस्करण: %(v)s"
+
 #: templates/partials/_footer.html:5
 msgid "A free platform to help citizens find government schemes."
 msgstr "नागरिकों को सरकारी योजनाएँ खोजने में मदद करने वाला निःशुल्क मंच।"
@@ -353,6 +1718,125 @@ msgstr "होम"
 msgid "Categories"
 msgstr "श्रेणियाँ"
 
-#: templates/partials/_header.html:26
+#: templates/partials/_header.html:23
+msgid "My Dashboard"
+msgstr "मेरा डैशबोर्ड"
+
+#: templates/partials/_header.html:24
+msgid "Logout"
+msgstr "लॉगआउट"
+
+#: templates/partials/_header.html:31
 msgid "Language"
 msgstr "भाषा"
+
+#: templates/profiles/dashboard.html:4
+#, python-format
+msgid "Welcome, %(name)s"
+msgstr "स्वागत है, %(name)s"
+
+#: templates/profiles/dashboard.html:7
+msgid "Profile completion"
+msgstr "प्रोफ़ाइल पूर्णता"
+
+#: templates/profiles/dashboard.html:9
+#, python-format
+msgid "%(d)s of %(total)s steps complete"
+msgstr "%(total)s में से %(d)s चरण पूरे"
+
+#: templates/profiles/dashboard.html:10
+msgid "Profile complete"
+msgstr "प्रोफ़ाइल पूरी है"
+
+#: templates/profiles/dashboard.html:10
+msgid "Profile incomplete"
+msgstr "प्रोफ़ाइल अधूरी है"
+
+#: templates/profiles/dashboard.html:11
+msgid "To do"
+msgstr "बाकी"
+
+#: templates/profiles/dashboard.html:12
+msgid "Edit my profile"
+msgstr "मेरी प्रोफ़ाइल बदलें"
+
+#: templates/profiles/dashboard.html:12
+msgid "Continue my profile"
+msgstr "मेरी प्रोफ़ाइल जारी रखें"
+
+#: templates/profiles/dashboard.html:15
+msgid "Your eligibility results"
+msgstr "आपके पात्रता परिणाम"
+
+#: templates/profiles/dashboard.html:15
+msgid ""
+"Results will appear here once the eligibility engine is ready. A complete "
+"profile makes them accurate."
+msgstr ""
+"पात्रता इंजन तैयार होने पर परिणाम यहाँ दिखेंगे। पूरी प्रोफ़ाइल से परिणाम "
+"सटीक होते हैं।"
+
+#: templates/profiles/dashboard.html:16
+msgid "Account and privacy"
+msgstr "खाता और गोपनीयता"
+
+#: templates/profiles/dashboard.html:17
+msgid "Download my data"
+msgstr "मेरी जानकारी डाउनलोड करें"
+
+#: templates/profiles/step.html:2
+msgid "My Profile"
+msgstr "मेरी प्रोफ़ाइल"
+
+#: templates/profiles/step.html:5
+msgid "Edit your profile"
+msgstr "अपनी प्रोफ़ाइल बदलें"
+
+#: templates/profiles/step.html:5
+msgid "Complete Your Citizen Profile"
+msgstr "अपनी नागरिक प्रोफ़ाइल पूरी करें"
+
+#: templates/profiles/step.html:6
+msgid ""
+"Answer once. Your details are used only to find schemes you may qualify for."
+" You can edit them any time."
+msgstr ""
+"एक बार जानकारी भरें। इसका उपयोग केवल आपके लिए उपयुक्त योजनाएँ खोजने में "
+"होगा। आप इसे कभी भी बदल सकते हैं।"
+
+#: templates/profiles/step.html:10 templates/profiles/step.html:13
+msgid "Profile progress"
+msgstr "प्रोफ़ाइल की प्रगति"
+
+#: templates/profiles/step.html:14
+#, python-format
+msgid "Step %(n)s of %(total)s"
+msgstr "चरण %(n)s / %(total)s"
+
+#: templates/profiles/step.html:17
+msgid "Please correct the highlighted fields."
+msgstr "कृपया चिह्नित स्थानों को ठीक करें।"
+
+#: templates/profiles/step.html:29
+msgid "Your age"
+msgstr "आपकी आयु"
+
+#: templates/profiles/step.html:29
+msgid "years"
+msgstr "वर्ष"
+
+#: templates/profiles/step.html:37
+msgid "required"
+msgstr "आवश्यक"
+
+#: templates/profiles/step.html:39
+msgid "Back"
+msgstr "पीछे"
+
+#: templates/profiles/step.html:40
+msgid "Save profile"
+msgstr "प्रोफ़ाइल सहेजें"
+
+#: templates/profiles/step.html:40
+msgid "Save and continue"
+msgstr "सहेजें और आगे बढ़ें"
