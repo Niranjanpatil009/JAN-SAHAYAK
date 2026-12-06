@@ -1,0 +1,3 @@
+{% load i18n %}{% if s.status == 'published' %}<span class="badge rounded-pill badge-green">✓ {% trans "Verified and published" %}</span>
+{% elif s.status == 'closed' %}<span class="badge rounded-pill badge-red">{% trans "Closed" %}</span>
+{% else %}<span class="badge rounded-pill badge-yellow">⚠ {% trans "Verification Pending" %}</span>{% endif %}

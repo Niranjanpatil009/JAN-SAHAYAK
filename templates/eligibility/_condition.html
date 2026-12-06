@@ -1,0 +1,8 @@
+{% load i18n %}
+<li class="list-group-item">
+  <div class="d-flex justify-content-between gap-3"><span>{{ c.description }}{% if c.optional %} <em class="text-muted">({% trans "optional" %})</em>{% endif %}</span></div>
+  {% if c.answers %}<div class="small text-muted mt-1">{% for label, value in c.answers %}{% trans "Your answer" %} - {{ label }}: <b>{{ value }}</b>{% if not forloop.last %}; {% endif %}{% endfor %}</div>{% endif %}
+  {% if show_reason %}<div class="small mt-1">{{ c.reason }}</div>{% endif %}
+  {% if c.hidden_question %}<div class="small mt-1 text-muted">{% trans "This question appears in your profile only for certain answers (for example, land details are asked only of farmers). If it applies to you, change the related answer first." %}</div>{% endif %}
+  {% if c.fix %}<div class="small mt-1">{% for f in c.fix %}<a href="{{ f.url }}">{% blocktrans with l=f.label %}Update: {{ l }}{% endblocktrans %}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}
+</li>

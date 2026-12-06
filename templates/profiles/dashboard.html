@@ -12,7 +12,14 @@
     <div><a class="btn btn-saffron" href="{% url 'profile' %}">{% if profile.completed %}{% trans "Edit my profile" %}{% else %}{% trans "Continue my profile" %}{% endif %}</a></div>
   </div></div>
   <div class="col-lg-5">
-    <div class="card p-4 mb-4"><h2 class="h5">{% trans "Your eligibility results" %}</h2><p class="mb-0 text-muted">{% trans "Results will appear here once the eligibility engine is ready. A complete profile makes them accurate." %}</p></div>
+    <div class="card p-4 mb-4"><h2 class="h5">{% trans "Your eligibility results" %}</h2>
+      {% if eligibility.total %}<div class="row text-center g-2 mb-3">
+        <div class="col-4"><div class="fs-3 fw-bold" style="color:var(--green)">{{ eligibility.green }}</div><div class="small">{% trans "Eligible" %}</div></div>
+        <div class="col-4"><div class="fs-3 fw-bold" style="color:#8a5a00">{{ eligibility.yellow }}</div><div class="small">{% trans "Possibly eligible" %}</div></div>
+        <div class="col-4"><div class="fs-3 fw-bold" style="color:var(--red)">{{ eligibility.red }}</div><div class="small">{% trans "Not eligible" %}</div></div></div>
+      <p class="small text-muted">{% blocktrans with n=eligibility.total %}Checked against {{ n }} verified and published schemes.{% endblocktrans %}</p>
+      {% else %}<p class="text-muted">{% trans "There are no published schemes to check yet." %}</p>{% endif %}
+      <a class="btn btn-saffron" href="{% url 'find_schemes' %}">{% trans "CHECK MY ELIGIBILITY" %}</a></div>
     <div class="card p-4"><h2 class="h5">{% trans "Account and privacy" %}</h2>
       <p><a href="{% url 'profile_export' %}">{% trans "Download my data" %}</a></p>
       <p class="mb-0"><a class="text-danger" href="{% url 'account_delete' %}">{% trans "Delete my account" %}</a></p></div>

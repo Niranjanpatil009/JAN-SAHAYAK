@@ -7,9 +7,9 @@
 | 1 | Inspect existing project, architecture report | ✅ done |
 | 2 | **Django project setup, database config, basic bilingual website** | ✅ **done (this update)** |
 | 3 | **Accounts + full multi-step citizen profile** | ✅ **done (this update)** |
-| 4 | Scheme models, verification workflow, admin panel, first verified schemes | ⏳ next |
-| 5 | Pure-Python eligibility engine (GREEN / YELLOW / RED) | |
-| 6 | Search, filters, dashboard, printable report | |
+| 4 | **Scheme database, verification workflow, admin panel, first 9 schemes, read-only API** | ✅ **done (this update)** |
+| 5 | **Pure-Python eligibility engine (GREEN / YELLOW / RED) + Find My Schemes** | ✅ **done (this update)** |
+| 6 | Search, filters, richer dashboard, printable/downloadable report | ⏳ next |
 | 7 | Gemini assistant (LLM extracts facts → Python decides → LLM explains) | |
 | 8 | RAG over official PDFs (embeddings + vector DB) | |
 | 9 | Analytics (pandas / numpy) | |
@@ -67,8 +67,71 @@
 
 **Docs:** `docs/PHASE3_LEARNING.md` (concepts + 8 interview questions) · `README.md` (run/test commands)
 
-## Phase 4 – Proposed
-Scheme database: `Scheme`, `SchemeSource`, `EligibilityRule`, `SchemeDocumentRequired`, `GuidelineDocument`; status workflow Draft → Verification Pending → Verified → Published → Closed/Archived with maker–checker (author ≠ verifier); admin panel with inline rules; audit history; scheme list/detail pages that show "Verification Pending" honestly; first 10–15 schemes entered **only after checking the official source page** (I will fetch each official page and cite it).
+## Phase 4 – COMPLETE: Scheme database, workflow, admin, API
+**Models (all 8 requested):** `GovernmentScheme`, `GovernmentDepartment`, `SchemeCategory` (11 categories, EN+HI, via data migration), `SchemeEligibilityRule`, `SchemeDocument`, `OfficialSchemeSource`, `SchemeUpdate`, `SchemeVerificationHistory` (append-only audit trail). Covers Central + all States/UTs (state values identical to the citizen profile so Phase 5 can compare them). See `docs/PHASE4_LEARNING.md` for the relationship diagram.
+
+**Workflow:** Draft → Verification Pending → Verified → Published → Closed/Archived via `workflow.transition()`: legal paths only, permission per step, a verification **checklist** (sources, official URL, all rules verified…), optional maker–checker (`SCHEME_MAKER_CHECKER`), atomic transaction, audit row. Editing a verified/published scheme sends it back to *Verification Pending* automatically.
+
+**Admin:** inlines for sources / rules / documents / updates / history; status is read-only; bulk actions (submit, verify, publish, close, archive, restore); roles **Scheme Editors** (write) and **Scheme Reviewers** (verify + publish) created automatically; only superusers can delete; history is read-only; official-URL-only validation on every link.
+
+**Citizens:** `/schemes/` + 7 category pages + detail pages replace the placeholders: ✓ confirmed schemes first, then ⚠ *Verification Pending* ones with a prominent warning; draft / verified-unpublished / archived give 404. Hindi shows where available, else English with a notice. Sources, dates read and official links are shown.
+
+**API:** `/api/schemes/`, `/api/schemes/<slug>/`, `/api/categories/` — read-only, paginated, throttled, `?lang=hi`; filters state, level, category, q, plus *narrowing* filters age, income, occupation, education, gender, caste_category (they hide a scheme only when a **verified mandatory** rule rejects the value — not an eligibility decision). Published only by default; `include_unverified` / `include_closed` opt in and are flagged.
+
+### The initial dataset (researched 2026-12-02; every fact paraphrased from the official source named on the scheme)
+| Scheme | Status | Official basis read |
+|---|---|---|
+| PM-KISAN | ✅ Verified + published | PIB-hosted official FAQ (2021) + live portal (23rd instalment, Jun 2026) |
+| PM Fasal Bima Yojana | ✅ Verified + published | PIB document, 29 Aug 2026 |
+| PM Vishwakarma | ✅ Verified + published | PIB document, 16 Sep 2025 (runs to FY 2027-28) |
+| PM MUDRA Yojana (incl. Tarun Plus ₹10-20 lakh) | ✅ Verified + published | PIB document, 8 Apr 2026 |
+| PM-USP Central Sector Scholarship (NSP) | ✅ Verified + published | Dept. of Higher Education page + NSP guidelines/FAQ (read as excerpts) |
+| Mukhyamantri Majhi Ladki Bahin | ⚠ Pending | Original GR (28 Jun 2024) read in full; 2025-26 changes (age 65? e-KYC removals) only in news; portal not openable |
+| MahaDBT Rajarshi Shahu Maharaj fee scholarship | ⚠ Pending | Only third-party sites found; no official scheme page/GR |
+| Annasaheb Patil Mahamandal programmes | ⚠ Pending | Only the corporation's existence/purpose confirmed (Mahaswayam); programme terms conflict across sites |
+| AMRUT Maharashtra programmes | ⚠ Pending | Institution confirmed (founding GR 22 Aug 2019); each programme's eligibility unconfirmed |
+
+Load it: `python manage.py seed_schemes --publish` (safe to repeat). Each scheme's *verification notes* say exactly what was and was not confirmed.
+
+**Quality:** **282 automated tests** (283 with the optional browser-script test): models & relationships, URL/rule validation (incl. spoofed hosts), the full workflow, permissions for editor / reviewer / staff / citizen, admin actions and forged POSTs, public visibility of every status, API responses / filters / errors / read-only / pagination, dataset integrity (all URLs official; verified rules cited; pending never shown as confirmed), and all earlier registration + profile tests still pass. Live HTTP run on the dev server also done. **Bug found & fixed by tests:** `between` rules crashed the rule evaluator.
+
+**Decisions to review**
+- Verified schemes are **seeded as Verified and published only with `--publish`**: a human (you) should confirm before real use.
+- Pending schemes are *visible with a warning* (not hidden) so citizens know they exist; the API hides them unless asked.
+- Maker–checker is off by default (a single admin could never verify); turn it on when you have a second reviewer.
+- PM-KISAN/MUDRA/Vishwakarma/PMFBY *application windows* were not confirmed, so `application_status` is "unknown" / "seasonal" rather than guessed.
+
+**Known limits**
+- Only 9 schemes: the database is a foundation, not a complete list (the site says so). More verified schemes (other NSP schemes, other states) are future data work.
+- Several official PDFs/portals could not be opened (robots.txt, JavaScript pages) — noted per scheme; facts read via PIB or search excerpts are labelled as such.
+- Hindi covers names/summaries of all 9 and all UI text; long descriptions are English with a fallback notice. Native-speaker review still needed.
+- No email alerts for scheme updates yet; `SchemeUpdate` rows are stored and shown on detail pages.
+
+**Docs:** `docs/PHASE4_LEARNING.md` · `README.md` (commands, roles, API).
+
+## Phase 5 – COMPLETE: Eligibility engine
+**Engine (`apps/eligibility/engine/`, pure Python, no Django — a test enforces it):** reads each scheme's conditions from the existing `SchemeEligibilityRule` rows (nothing hard-coded). Supports minimum / maximum / exact / multiple-value / range conditions, AND (separate rules) and **OR** (new `or_group` on rules), age from date of birth, family vs personal income (separate fields, never swapped), State/domicile, caste/category, gender, occupation, education, course/institution, marital status, disability, land, business, **certificates** (added as rule fields) and manual scheme-specific conditions.
+**Decision:** RED = a *verified mandatory* condition fails · GREEN = ≥1 verified mandatory condition, all met, nothing left to confirm · YELLOW = everything else (missing, "Not sure", pending certificate, invalid data, manual check, unverified rule, no usable rules). Optional rules never change the status; documents never change the status; unverified rules never decide.
+
+**Database:** new `EligibilityResult` (citizen profile × scheme): status, evaluated_at, matched / failed / missing / manual / unverified conditions, documents, English explanation, inputs-hash, engine version; one row per pair, updated in place. Recalculated automatically when a profile is saved (signal), when scheme rules change (stale-hash check), when the engine version changes, or on demand. Only **published** schemes are evaluated; unpublished ones disappear. State/UT schemes get a labelled *scope* condition (live in the State — or hold a Maharashtra domicile) derived from the scheme record.
+
+**Website:** CHECK MY ELIGIBILITY → `/find-schemes/` (login required) → three groups with counts → `/find-schemes/<scheme>/` explanation (conditions met, not met, information still needed with links to the exact profile step, conditions you must confirm yourself, unverified conditions, documents, benefits, official application + guidelines links, "preliminary self-check — not government approval") → update profile → results recalculate; **Recalculate** button; dashboard shows the counts. English + हिन्दी throughout (581 catalog strings). Questions the profile does not show to a citizen are explained rather than linked.
+
+**Quality:** **427 automated tests** (428 with the optional browser-script test): 56 pure-engine tests incl. a **1,728-case differential test against an independent oracle**; 32 database-integration tests (storage, staleness, signals, scope, OR groups, invalid data, categories); 28 web-flow tests; 20 scenario tests on the real seeded schemes; all earlier registration / login / profile / scheme / API tests still pass. Live HTTP run on the dev server done (register → profile → results → Hindi → edit profile → recalculate). Fake test schemes are labelled TEST DATA in the tests.
+**Bugs found & fixed by tests:** API `?lang=hi` leaked its language to later code; wrong gettext "fuzzy" translations again (guard tests exist); a test-helper issue exposed that unverified *optional* rules must be ignored (engine refined).
+
+**Decisions to review**
+- **No real scheme can show GREEN today.** Every verified scheme has a manual condition (exclusion lists, trade membership, 80th percentile). Honest result: *Possibly eligible — confirm these conditions*. Option for Phase 6: let a citizen tick "I confirm" for self-checkable conditions (still labelled self-declared).
+- State/UT scope is a derived rule; a Maharashtra domicile counts for Maharashtra schemes only.
+- Certificates marked "applied, not received" are treated as *pending* (YELLOW) unless a scheme's rule accepts them.
+- Results keep only the latest evaluation per citizen and scheme (no history yet).
+
+**Known limits:** only 5 published schemes (4 more are Verification Pending and correctly excluded); real rules are limited to what the official sources confirmed; no API endpoint for results yet; no printable report yet.
+
+**Docs:** `docs/PHASE5_LEARNING.md` (flow diagram, Python concepts, decisions, 8 interview questions) · `README.md`.
+
+## Phase 6 – Proposed (awaiting your approval)
+Scheme search and filters on the citizen side (by category / State / keyword, using the existing list pages and API), richer dashboard (saved schemes, **missing-documents checklist**, upcoming deadlines, new scheme updates), **printable / downloadable eligibility report (PDF)**, optional "I confirm" self-declarations for manual conditions, and a results API for later AI features. Then Phase 7 (LLM assistant — it may *explain* results but never decide them).
 
 ---
 # Archive: Node.js prototype (old "Phase 1–2", now in `legacy_node/`)

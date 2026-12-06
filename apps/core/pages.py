@@ -39,16 +39,17 @@ PAGES = (
     Page("privacy", _("Privacy and Consent"), 3, "info", nav=_("Privacy"), template="core/privacy.html"),
     Page("contact", _("Contact and Help"), 10, "info"),
 )
-IMPLEMENTED = {"login", "dashboard"}      # served by accounts / profiles apps instead of the generic placeholder
-SCHEME_DETAIL = Page("scheme-detail", _("Scheme Details"), 4, "main")
+IMPLEMENTED = {"login", "dashboard", "find-schemes", "schemes", "student-schemes", "business-loan-schemes", "farmer-schemes", "women-child-welfare",
+               "employment-skills", "senior-citizen-schemes", "disability-social-welfare"}      # served by accounts / profiles apps instead of the generic placeholder
+SCHEME_DETAIL = Page("scheme-detail", _("Scheme Details"), 4, "main")   # title used by the scheme detail page
 
 # (emoji, title, url_name) for the homepage category cards. Last three point to "all schemes" until Phase 6.
 HOME_CATEGORIES = (
-    ("🎓", _("Students and Education"), "student_schemes"), ("💼", _("Business and Entrepreneurship"), "business_loan_schemes"),
-    ("🌾", _("Farmers and Agriculture"), "farmer_schemes"), ("👩‍👧", _("Women and Child Welfare"), "women_child_welfare"),
-    ("🛠️", _("Unemployed Youth"), "employment_skills"), ("👴", _("Senior Citizens"), "senior_citizen_schemes"),
-    ("♿", _("Disability Assistance"), "disability_social_welfare"), ("🏥", _("Healthcare"), "schemes"),
-    ("🏠", _("Housing"), "schemes"), ("🤝", _("Social Security"), "schemes"),
+    ("🎓", _("Students and Education"), "student_schemes", ""), ("💼", _("Business and Entrepreneurship"), "business_loan_schemes", ""),
+    ("🌾", _("Farmers and Agriculture"), "farmer_schemes", ""), ("👩‍👧", _("Women and Child Welfare"), "women_child_welfare", ""),
+    ("🛠️", _("Unemployed Youth"), "employment_skills", ""), ("👴", _("Senior Citizens"), "senior_citizen_schemes", ""),
+    ("♿", _("Disability Assistance"), "disability_social_welfare", ""), ("🏥", _("Healthcare"), "schemes", "category=healthcare"),
+    ("🏠", _("Housing"), "schemes", "category=housing"), ("🤝", _("Social Security"), "schemes", "category=other-welfare"),
 )
 HOW_IT_WORKS = (_("Create Your Profile"), _("Enter Your Details"), _("Check Your Eligibility"),
                 _("Discover Matching Schemes"), _("Apply Through Official Websites"))

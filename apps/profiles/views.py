@@ -19,8 +19,9 @@ def dashboard(request):
     p = _profile(request.user)
     status = p.step_status()
     steps = [{"n": i + 1, "title": t, "done": status[i]} for i, (_k, t) in enumerate(spec.STEPS)]
+    from apps.eligibility import services        # imported here so the profiles app does not depend on eligibility at import time
     return render(request, "profiles/dashboard.html", {"profile": p, "steps": steps, "done_count": sum(status), "total": len(status),
-                                                       "percent": round(100 * sum(status) / len(status))})
+                                                       "percent": round(100 * sum(status) / len(status)), "eligibility": services.counts(p)})
 
 
 @login_required

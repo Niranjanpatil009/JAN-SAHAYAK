@@ -5,10 +5,11 @@ from django.test import Client
 from django.urls import reverse
 from apps.core.pages import PAGES
 
+pytestmark = pytest.mark.django_db       # scheme list pages read the database
 DEVANAGARI = re.compile("[\u0900-\u097F]")
 REQUIRED_17 = ["home", "find_schemes", "schemes", "student_schemes", "business_loan_schemes", "farmer_schemes", "women_child_welfare", "employment_skills",
                "senior_citizen_schemes", "disability_social_welfare", "ai_assistant", "scheme_detail", "login", "dashboard", "admin_dashboard", "about", "contact"]
-ALL_URLS = [reverse("home")] + [reverse(p.url_name) for p in PAGES if p.slug != "dashboard"] + [reverse("scheme_detail", args=["sample-scheme"])]   # dashboard needs login: tested in test_profile_flow
+ALL_URLS = [reverse("home")] + [reverse(p.url_name) for p in PAGES if p.slug not in ("dashboard", "find-schemes")]   # dashboard and find-schemes need login (test_profile_flow, test_eligibility_views); scheme detail needs a real scheme (test_scheme_public)
 
 
 def hindi_client():

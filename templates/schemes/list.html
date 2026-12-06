@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block content %}
+<section class="page-head py-4"><div class="container"><h1 class="h2 mb-1">{{ page.title }}</h1>
+  <p class="mb-0 text-muted">{% trans "Only schemes checked against official government sources are shown as confirmed." %}</p></div></section>
+<div class="container my-4">
+  <p class="small text-muted">{% blocktrans with n=total_confirmed %}Confirmed schemes in our database: {{ n }}. This is not a complete list of all government schemes.{% endblocktrans %}</p>
+  <form method="get" class="row g-2 mb-4" role="search">
+    <div class="col-md-4"><label class="visually-hidden" for="q">{% trans "Search schemes" %}</label><input id="q" name="q" class="form-control" value="{{ f.q }}" placeholder="{% trans 'Search schemes' %}"></div>
+    <div class="col-md-2"><label class="visually-hidden" for="level">{% trans "Government level" %}</label><select id="level" name="level" class="form-select"><option value="">{% trans "All levels" %}</option>{% for v, l in levels %}<option value="{{ v }}" {% if f.level == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="visually-hidden" for="state">{% trans "State" %}</label><select id="state" name="state" class="form-select"><option value="">{% trans "All States / UTs" %}</option>{% for v, l in states %}<option value="{{ v }}" {% if f.state == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    {% if not fixed_category %}<div class="col-md-2"><label class="visually-hidden" for="category">{% trans "Category" %}</label><select id="category" name="category" class="form-select"><option value="">{% trans "All categories" %}</option>{% for c in categories %}<option value="{{ c.slug }}" {% if f.category == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>{% endif %}
+    <div class="col-auto"><button class="btn btn-primary">{% trans "Search" %}</button> <a class="btn btn-outline-primary" href="{{ request.path }}">{% trans "Clear" %}</a></div>
+  </form>
+
+  {% if confirmed %}<h2 class="h5">{% trans "Confirmed schemes" %}</h2><div class="row g-3 mb-4">{% for s in confirmed %}{% include "schemes/_card.html" %}{% endfor %}</div>{% endif %}
+  {% if pending %}
+  <h2 class="h5 mt-4">{% trans "Under verification - not yet confirmed" %}</h2>
+  <div class="alert alert-warning small" role="note">{% trans "These schemes are listed so you know they exist, but their details have NOT been fully confirmed from official sources. Do not rely on them - always check the official website." %}</div>
+  <div class="row g-3">{% for s in pending %}{% include "schemes/_card.html" %}{% endfor %}</div>
+  {% endif %}
+  {% if not confirmed and not pending %}<div class="alert alert-info">{% trans "No schemes match your search yet. Our verified database is still growing." %}</div>{% endif %}
+</div>
+{% endblock %}

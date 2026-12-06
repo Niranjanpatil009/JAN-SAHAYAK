@@ -1,0 +1,6 @@
+{% load i18n %}
+<div class="col-md-6 col-lg-4"><article class="card h-100 cat-card result-{{ r.status }}"><div class="card-body">
+  <p class="mb-2">{% include "eligibility/_status_badge.html" with status=r.status %}</p>
+  <h3 class="h6"><a class="stretched-link text-decoration-none" href="{% url 'eligibility_detail' r.scheme.slug %}">{{ r.scheme.name }}</a></h3>
+  <p class="small text-muted mb-0">{{ r.headline }}</p>
+</div></article></div>

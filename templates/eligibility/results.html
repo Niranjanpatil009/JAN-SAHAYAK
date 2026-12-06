@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Find My Schemes" %}{% endblock %}
+{% block content %}
+<section class="page-head py-4"><div class="container"><h1 class="h2 mb-1">{% trans "Your eligibility check" %}</h1>
+  <p class="mb-0 text-muted">{% trans "Based on your saved profile and the schemes we have verified and published." %}</p></div></section>
+<div class="container my-4">
+  {% include "eligibility/_disclaimer.html" %}
+  {% if not profile.completed %}<div class="alert alert-warning" role="alert">{% trans "Your profile is not complete, so many results will say Possibly eligible." %} <a class="alert-link" href="{% url 'profile' %}">{% trans "Complete my profile" %}</a></div>{% endif %}
+
+  <div class="row g-3 mb-3 text-center">
+    <div class="col-4"><a href="#green" class="card p-3 text-decoration-none"><div class="fs-2 fw-bold" style="color:var(--green)">{{ counts.green }}</div><div>{% trans "Eligible" %}</div></a></div>
+    <div class="col-4"><a href="#yellow" class="card p-3 text-decoration-none"><div class="fs-2 fw-bold" style="color:#8a5a00">{{ counts.yellow }}</div><div>{% trans "Possibly eligible" %}</div></a></div>
+    <div class="col-4"><a href="#red" class="card p-3 text-decoration-none"><div class="fs-2 fw-bold" style="color:var(--red)">{{ counts.red }}</div><div>{% trans "Not eligible" %}</div></a></div>
+  </div>
+  <form method="post" action="{% url 'eligibility_recalculate' %}" class="d-flex flex-wrap align-items-center gap-3 mb-4">{% csrf_token %}
+    <button class="btn btn-primary">↻ {% trans "Recalculate eligibility" %}</button>
+    <a class="btn btn-outline-primary" href="{% url 'profile' %}">{% trans "Update my profile" %}</a>
+    {% if evaluated_at %}<span class="small text-muted">{% blocktrans with d=evaluated_at|date:"j M Y, H:i" %}Last calculated: {{ d }}{% endblocktrans %}</span>{% endif %}
+  </form>
+
+  {% if total == 0 %}<div class="alert alert-info">{% trans "There are no published schemes to check yet." %}</div>{% endif %}
+  <section id="green" class="mb-4">{% if groups.green %}<h2 class="h5">✓ {% trans "Eligible" %}</h2><div class="row g-3">{% for r in groups.green %}{% include "eligibility/_card.html" %}{% endfor %}</div>{% endif %}</section>
+  <section id="yellow" class="mb-4">{% if groups.yellow %}<h2 class="h5">? {% trans "Possibly eligible" %}</h2><p class="small text-muted">{% trans "Some information is missing, unclear or still to be confirmed. Open a scheme to see exactly what." %}</p><div class="row g-3">{% for r in groups.yellow %}{% include "eligibility/_card.html" %}{% endfor %}</div>{% endif %}</section>
+  <section id="red" class="mb-4">{% if groups.red %}<h2 class="h5">✗ {% trans "Not eligible" %}</h2><p class="small text-muted">{% trans "You do not meet a verified mandatory condition. If an answer in your profile is wrong, fix it and recalculate." %}</p><div class="row g-3">{% for r in groups.red %}{% include "eligibility/_card.html" %}{% endfor %}</div>{% endif %}</section>
+</div>
+{% endblock %}

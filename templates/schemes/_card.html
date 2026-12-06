@@ -1,0 +1,7 @@
+{% load i18n %}
+<div class="col-md-6 col-lg-4"><article class="card h-100 cat-card"><div class="card-body">
+  <p class="mb-2">{% include "schemes/_status_badge.html" %}</p>
+  <h3 class="h6"><a class="stretched-link text-decoration-none" href="{% url 'scheme_detail' s.slug %}">{{ s.name }}</a></h3>
+  <p class="small text-muted">{{ s.summary }}</p>
+  <p class="small mb-0"><span class="badge text-bg-light border">{{ s.category.name }}</span> <span class="badge text-bg-light border">{% if s.state %}{{ s.get_state_display }}{% else %}{{ s.get_level_display }}{% endif %}</span></p>
+</div></article></div>

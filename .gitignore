@@ -12,3 +12,13 @@ legacy_node/db/*.db
 legacy_node/db/.secret
 db/*.db
 db/.secret
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Environment files
+.env.*
+!.env.example

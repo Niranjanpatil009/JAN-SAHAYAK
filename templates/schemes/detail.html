@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ scheme.name }}{% endblock %}
+{% block content %}
+<section class="page-head py-4"><div class="container">
+  <p class="mb-2">{% with s=scheme %}{% include "schemes/_status_badge.html" %}{% endwith %} <span class="badge text-bg-light border">{{ scheme.category.name }}</span> <span class="badge text-bg-light border">{% if scheme.state %}{{ scheme.get_state_display }}{% else %}{{ scheme.get_level_display }}{% endif %}</span></p>
+  <h1 class="h2 mb-1">{{ scheme.name }}</h1><p class="mb-0 text-muted">{{ scheme.summary }}</p>
+</div></section>
+<div class="container my-4" style="max-width:900px">
+  {% if scheme.status == 'verification_pending' %}<div class="alert alert-warning" role="alert"><b>⚠ {% trans "Verification Pending" %}.</b> {% trans "This information has NOT been fully confirmed against official sources. Do not rely on it - check the official links below before taking any action." %}</div>
+  {% elif scheme.status == 'closed' %}<div class="alert alert-danger" role="alert"><b>{% trans "This scheme is closed." %}</b> {% trans "It is shown for information only." %}</div>
+  {% else %}<div class="alert alert-success small" role="note">✓ {% blocktrans with d=scheme.last_verified_on|date:"j F Y" %}Checked against official sources on {{ d }}.{% endblocktrans %} {% trans "Rules can change - always confirm on the official website before you apply." %}</div>{% endif %}
+  {% if scheme.lacks_hindi %}<p class="small text-muted">{% trans "A full Hindi translation of this page is not available yet; English text is shown where Hindi is missing." %}</p>{% endif %}
+
+  <h2 class="h5">{% trans "About the scheme" %}</h2>{{ scheme.description|linebreaks }}
+  <h2 class="h5 mt-4">{% trans "Who is it for?" %}</h2>{{ scheme.beneficiaries|linebreaks }}
+  <h2 class="h5 mt-4">{% trans "Eligibility conditions" %}</h2>{{ scheme.eligibility_summary|linebreaks }}
+  {% if scheme.rules.all %}<ul class="list-group mb-3">{% for r in scheme.rules.all %}<li class="list-group-item d-flex justify-content-between align-items-start gap-3"><span>{{ r.description }}{% if not r.is_mandatory %} <em class="text-muted">({% trans "optional" %})</em>{% endif %}</span>{% if r.is_verified %}<span class="badge rounded-pill badge-green flex-shrink-0">✓ {% trans "Verified" %}</span>{% else %}<span class="badge rounded-pill badge-yellow flex-shrink-0">⚠ {% trans "Unconfirmed" %}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+  <h2 class="h5 mt-4">{% trans "Benefits" %}</h2>{{ scheme.benefits|linebreaks }}
+  {% if scheme.documents.all %}<h2 class="h5 mt-4">{% trans "Documents required" %}</h2><ul>{% for d in mandatory_docs %}<li>{{ d.name }}</li>{% endfor %}{% for d in optional_docs %}<li>{{ d.name }} <em class="text-muted">({% trans "optional" %})</em></li>{% endfor %}</ul>{% endif %}
+  {% if scheme.how_to_apply %}<h2 class="h5 mt-4">{% trans "How to apply" %}</h2>{{ scheme.how_to_apply|linebreaks }}{% endif %}
+  <p><b>{% trans "Application status" %}:</b> {{ scheme.get_application_status_display }}{% if scheme.deadline %} · <b>{% trans "Deadline" %}:</b> {{ scheme.deadline|date:"j F Y" }}{% endif %}</p>
+  <p><b>{% trans "Department" %}:</b> {{ scheme.department.name }}</p>
+
+  <h2 class="h5 mt-4">{% trans "Official links" %}</h2>
+  <p class="d-flex flex-wrap gap-2">
+    {% if scheme.apply_url %}<a class="btn btn-saffron" href="{{ scheme.apply_url }}" target="_blank" rel="noopener noreferrer">{% trans "Go to the official website" %} ↗</a>{% endif %}
+    {% if scheme.guidelines_url %}<a class="btn btn-outline-primary" href="{{ scheme.guidelines_url }}" target="_blank" rel="noopener noreferrer">{% trans "Official guidelines" %} ↗</a>{% endif %}</p>
+  {% if scheme.sources.all %}<h2 class="h6 mt-3">{% trans "Sources we checked" %}</h2><ul class="small">{% for src in scheme.sources.all %}<li><a href="{{ src.url }}" target="_blank" rel="noopener noreferrer">{{ src.title }}</a> - {{ src.get_source_type_display }}, {% trans "read on" %} {{ src.retrieved_on|date:"j M Y" }}{% if src.note %}<br><span class="text-muted">{{ src.note }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+  {% if updates %}<h2 class="h6 mt-3">{% trans "Updates" %}</h2><ul class="small">{% for u in updates %}<li><b>{{ u.published_on|date:"j M Y" }}</b> - {{ u.title }}</li>{% endfor %}</ul>{% endif %}
+  <p class="mt-4"><a href="{% url 'schemes' %}">← {% trans "All Government Schemes" %}</a></p>
+</div>
+{% endblock %}

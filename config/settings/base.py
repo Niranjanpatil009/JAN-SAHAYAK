@@ -17,14 +17,16 @@ ALLOWED_HOSTS = [h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "localhost
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
-    "apps.accounts", "apps.core", "apps.profiles",
+    "rest_framework",
+    "apps.accounts", "apps.core", "apps.profiles", "apps.schemes", "apps.eligibility",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
-    "django.middleware.locale.LocaleMiddleware",          # picks the language per request (cookie / browser)
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
-    "django.middleware.csrf.CsrfViewMiddleware",          # CSRF protection on every POST
+    "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -65,6 +67,16 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # --- authentication flow
@@ -73,3 +85,16 @@ LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "home"
 PRIVACY_POLICY_VERSION = "2026-12-01"     # bump when the privacy notice changes -> users can be asked to consent again
 MESSAGE_TAGS = {message_constants.ERROR: "danger"}     # Bootstrap calls the red alert "danger"
+
+# --- Phase 4: government scheme database
+SCHEME_MAKER_CHECKER = env_bool("SCHEME_MAKER_CHECKER", False)       # True = the person who wrote/edited a scheme may not verify it
+SCHEME_OFFICIAL_SUFFIXES = (".gov.in", ".nic.in")                      # official-source URLs must end with one of these...
+SCHEME_EXTRA_OFFICIAL_DOMAINS = ("mudra.org.in", "jansamarth.in", "sansad.in")   # ...or be one of these government-run domains
+
+REST_FRAMEWORK = {
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],     # the public API is read-only (see apps/schemes/api.py)
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 20,
+    "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle", "rest_framework.throttling.UserRateThrottle"],
+    "DEFAULT_THROTTLE_RATES": {"anon": "120/min", "user": "240/min"},
+}

@@ -1,0 +1,1 @@
+{% load i18n %}{% if status == 'green' %}<span class="badge rounded-pill badge-green">✓ {% trans "Eligible" %}</span>{% elif status == 'red' %}<span class="badge rounded-pill badge-red">✗ {% trans "Not eligible" %}</span>{% else %}<span class="badge rounded-pill badge-yellow">? {% trans "Possibly eligible" %}</span>{% endif %}

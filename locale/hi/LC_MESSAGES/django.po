@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 06:51+0530\n"
+"POT-Creation-Date: 2026-12-04 11:13+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Jan Sahayak\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,15 +46,15 @@ msgstr "ईमेल पता"
 msgid "An account with this email already exists."
 msgstr "इस ईमेल से खाता पहले से मौजूद है।"
 
-#: apps/accounts/forms.py:58
+#: apps/accounts/forms.py:61
 msgid "Your password"
 msgstr "आपका पासवर्ड"
 
-#: apps/accounts/forms.py:59
+#: apps/accounts/forms.py:62
 msgid "I understand this cannot be undone"
 msgstr "मैं समझता/समझती हूँ कि इसे वापस नहीं किया जा सकता"
 
-#: apps/accounts/forms.py:67
+#: apps/accounts/forms.py:70
 msgid "Incorrect password."
 msgstr "पासवर्ड गलत है।"
 
@@ -91,11 +91,12 @@ msgstr ""
 msgid "Your account and all profile data have been permanently deleted."
 msgstr "आपका खाता और सारी प्रोफ़ाइल जानकारी स्थायी रूप से हटा दी गई है।"
 
-#: apps/core/pages.py:25
+#: apps/core/pages.py:25 templates/eligibility/detail.html:33
+#: templates/eligibility/results.html:2
 msgid "Find My Schemes"
 msgstr "मेरी योजनाएँ खोजें"
 
-#: apps/core/pages.py:26
+#: apps/core/pages.py:26 templates/schemes/detail.html:30
 msgid "All Government Schemes"
 msgstr "सभी सरकारी योजनाएँ"
 
@@ -115,7 +116,7 @@ msgstr "व्यापार और ऋण योजनाएँ"
 msgid "Farmer Schemes"
 msgstr "किसान योजनाएँ"
 
-#: apps/core/pages.py:30 apps/core/pages.py:48
+#: apps/core/pages.py:30 apps/core/pages.py:49
 msgid "Women and Child Welfare"
 msgstr "महिला एवं बाल कल्याण"
 
@@ -175,65 +176,186 @@ msgstr "गोपनीयता"
 msgid "Contact and Help"
 msgstr "संपर्क और सहायता"
 
-#: apps/core/pages.py:43
+#: apps/core/pages.py:44
 msgid "Scheme Details"
 msgstr "योजना का विवरण"
 
-#: apps/core/pages.py:47
+#: apps/core/pages.py:48
 msgid "Students and Education"
 msgstr "छात्र और शिक्षा"
 
-#: apps/core/pages.py:47
+#: apps/core/pages.py:48
 msgid "Business and Entrepreneurship"
 msgstr "व्यापार और उद्यमिता"
 
-#: apps/core/pages.py:48
+#: apps/core/pages.py:49
 msgid "Farmers and Agriculture"
 msgstr "किसान और कृषि"
 
-#: apps/core/pages.py:49
+#: apps/core/pages.py:50
 msgid "Unemployed Youth"
 msgstr "बेरोज़गार युवा"
 
-#: apps/core/pages.py:49
+#: apps/core/pages.py:50
 msgid "Senior Citizens"
 msgstr "वरिष्ठ नागरिक"
 
-#: apps/core/pages.py:50
+#: apps/core/pages.py:51
 msgid "Disability Assistance"
 msgstr "दिव्यांग सहायता"
 
-#: apps/core/pages.py:50
+#: apps/core/pages.py:51
 msgid "Healthcare"
 msgstr "स्वास्थ्य सेवा"
 
-#: apps/core/pages.py:51
+#: apps/core/pages.py:52
 msgid "Housing"
 msgstr "आवास"
 
-#: apps/core/pages.py:51
+#: apps/core/pages.py:52
 msgid "Social Security"
 msgstr "सामाजिक सुरक्षा"
 
-#: apps/core/pages.py:53
+#: apps/core/pages.py:54
 msgid "Create Your Profile"
 msgstr "अपनी प्रोफ़ाइल बनाएँ"
 
-#: apps/core/pages.py:53
+#: apps/core/pages.py:54
 msgid "Enter Your Details"
 msgstr "अपनी जानकारी भरें"
 
-#: apps/core/pages.py:53
+#: apps/core/pages.py:54
 msgid "Check Your Eligibility"
 msgstr "अपनी पात्रता जाँचें"
 
-#: apps/core/pages.py:54
+#: apps/core/pages.py:55
 msgid "Discover Matching Schemes"
 msgstr "मेल खाती योजनाएँ देखें"
 
-#: apps/core/pages.py:54
+#: apps/core/pages.py:55
 msgid "Apply Through Official Websites"
 msgstr "सरकारी वेबसाइट से आवेदन करें"
+
+#: apps/eligibility/explain.py:7
+msgid "You meet this condition."
+msgstr "आप इस शर्त को पूरा करते हैं।"
+
+#: apps/eligibility/explain.py:8
+msgid "You do not meet this condition."
+msgstr "आप इस शर्त को पूरा नहीं करते।"
+
+#: apps/eligibility/explain.py:9
+msgid "We do not have your answer yet."
+msgstr "हमारे पास अभी आपका उत्तर नहीं है।"
+
+#: apps/eligibility/explain.py:10
+msgid "You answered \"Not sure\" or chose not to say, so we cannot tell."
+msgstr ""
+"आपने \"पता नहीं\" उत्तर दिया या बताना नहीं चाहा, इसलिए हम कुछ नहीं कह सकते।"
+
+#: apps/eligibility/explain.py:11
+msgid "You have applied but have not received it yet, so we cannot count it."
+msgstr ""
+"आपने आवेदन किया है पर अभी यह मिला नहीं है, इसलिए हम इसे नहीं गिन सकते।"
+
+#: apps/eligibility/explain.py:12
+msgid "The saved answer could not be understood. Please check it."
+msgstr "सहेजा गया उत्तर समझा नहीं जा सका। कृपया उसे जाँचें।"
+
+#: apps/eligibility/explain.py:13
+msgid ""
+"Software cannot check this. Please confirm it yourself or with the official "
+"office."
+msgstr ""
+"सॉफ़्टवेयर इसे जाँच नहीं सकता। कृपया इसे स्वयं या आधिकारिक कार्यालय से पक्का"
+" करें।"
+
+#: apps/eligibility/explain.py:16
+msgid ""
+"You meet every verified condition we hold for this scheme. This is only a "
+"preliminary self-check, not a government approval."
+msgstr ""
+"आप इस योजना की उन सभी सत्यापित शर्तों को पूरा करते हैं जो हमारे पास हैं। यह "
+"केवल एक प्रारंभिक स्व-जाँच है, सरकारी स्वीकृति नहीं।"
+
+#: apps/eligibility/explain.py:17
+msgid ""
+"You do not meet at least one verified mandatory condition, so you are "
+"probably not eligible."
+msgstr ""
+"आप कम से कम एक सत्यापित अनिवार्य शर्त पूरी नहीं करते, इसलिए संभवतः आप पात्र "
+"नहीं हैं।"
+
+#: apps/eligibility/explain.py:18
+msgid ""
+"We need more information from you before we can say. Update your profile and"
+" recalculate."
+msgstr ""
+"कुछ कहने से पहले हमें आपसे और जानकारी चाहिए। अपनी प्रोफ़ाइल अपडेट करें और "
+"फिर से गणना करें।"
+
+#: apps/eligibility/explain.py:19
+msgid ""
+"You meet every condition we can check automatically. A few conditions must "
+"still be confirmed by you or by the official office."
+msgstr ""
+"आप वे सभी शर्तें पूरी करते हैं जिन्हें हम स्वचालित रूप से जाँच सकते हैं। कुछ"
+" शर्तें आपको स्वयं या आधिकारिक कार्यालय से पक्की करनी होंगी।"
+
+#: apps/eligibility/explain.py:20
+msgid ""
+"Some conditions of this scheme are not yet confirmed from official sources, "
+"so we cannot give a firm result."
+msgstr ""
+"इस योजना की कुछ शर्तें अभी आधिकारिक स्रोतों से पुष्ट नहीं हैं, इसलिए हम "
+"निश्चित परिणाम नहीं दे सकते।"
+
+#: apps/eligibility/explain.py:21
+msgid ""
+"The conditions of this scheme are not recorded in enough detail yet, so we "
+"cannot give a firm result."
+msgstr ""
+"इस योजना की शर्तें अभी पर्याप्त विस्तार से दर्ज नहीं हैं, इसलिए हम निश्चित "
+"परिणाम नहीं दे सकते।"
+
+#: apps/eligibility/explain.py:48 apps/schemes/rules.py:17
+msgid "Age (years)"
+msgstr "आयु (वर्ष)"
+
+#: apps/eligibility/explain.py:54
+msgid "not answered"
+msgstr "उत्तर नहीं दिया"
+
+#: apps/eligibility/explain.py:56
+#, python-format
+msgid "%(n)s years"
+msgstr "%(n)s वर्ष"
+
+#: apps/eligibility/explain.py:104
+#, python-format
+msgid "%(n)s answer(s) needed from you."
+msgstr "आपसे %(n)s उत्तर चाहिए।"
+
+#: apps/eligibility/services.py:28
+#, python-format
+msgid ""
+"This scheme is offered by the Government of %(state)s. You should live in "
+"%(state)s or hold a %(state)s domicile."
+msgstr ""
+"यह योजना %(state)s सरकार द्वारा दी जाती है। आपको %(state)s में रहना चाहिए या"
+" %(state)s का अधिवास होना चाहिए।"
+
+#: apps/eligibility/services.py:29
+#, python-format
+msgid ""
+"This scheme is offered by the Government of %(state)s. You should live in "
+"%(state)s."
+msgstr ""
+"यह योजना %(state)s सरकार द्वारा दी जाती है। आपको %(state)s में रहना चाहिए।"
+
+#: apps/eligibility/views.py:34
+msgid "Your eligibility has been recalculated."
+msgstr "आपकी पात्रता की फिर से गणना कर दी गई है।"
 
 #: apps/profiles/forms.py:24
 msgid "Select…"
@@ -275,7 +397,7 @@ msgstr "सही 6 अंकों का पिन कोड भरें।"
 msgid "Location"
 msgstr "निवास स्थान"
 
-#: apps/profiles/spec.py:47
+#: apps/profiles/spec.py:47 templates/schemes/list.html:12
 msgid "Category"
 msgstr "वर्ग"
 
@@ -682,7 +804,7 @@ msgstr "महिला"
 
 #: apps/profiles/spec.py:89 apps/profiles/spec.py:92 apps/profiles/spec.py:115
 #: apps/profiles/spec.py:122 apps/profiles/spec.py:128
-#: apps/profiles/spec.py:144
+#: apps/profiles/spec.py:144 apps/schemes/models.py:266
 msgid "Other"
 msgstr "अन्य"
 
@@ -1413,14 +1535,296 @@ msgstr ""
 "जो दस्तावेज़ आपके पास हैं उन्हें चुनें। हम केवल यह पूछते हैं कि दस्तावेज़ है"
 " या नहीं, उसका नंबर कभी नहीं।"
 
-#: apps/profiles/views.py:47
+#: apps/profiles/views.py:48
 msgid "Your profile is complete."
 msgstr "आपकी प्रोफ़ाइल पूरी हो गई है।"
 
-#: apps/profiles/views.py:47
+#: apps/profiles/views.py:48
 msgid ""
 "Saved. Some required answers are still missing - see the checklist below."
 msgstr "सहेज लिया गया। कुछ आवश्यक उत्तर अभी बाकी हैं - नीचे की सूची देखें।"
+
+#: apps/schemes/admin.py:72
+msgid "Identity"
+msgstr "पहचान"
+
+#: apps/schemes/admin.py:73
+msgid "Classification"
+msgstr "वर्गीकरण"
+
+#: apps/schemes/admin.py:74
+msgid "English content"
+msgstr "अंग्रेज़ी सामग्री"
+
+#: apps/schemes/admin.py:75
+msgid "Hindi content (optional - English is shown where Hindi is empty)"
+msgstr ""
+"हिन्दी सामग्री (वैकल्पिक - हिन्दी खाली होने पर अंग्रेज़ी दिखाई जाती है)"
+
+#: apps/schemes/admin.py:77
+msgid "Official links and dates"
+msgstr "आधिकारिक लिंक और तिथियाँ"
+
+#: apps/schemes/admin.py:78
+msgid ""
+"Verification (changed only through the workflow actions above the list)"
+msgstr "सत्यापन (केवल सूची के ऊपर दी गई कार्य-प्रक्रिया क्रियाओं से बदलता है)"
+
+#: apps/schemes/admin.py:82
+msgid "Status"
+msgstr "स्थिति"
+
+#: apps/schemes/admin.py:108
+msgid ""
+"Because the content changed, this scheme is back at 'Verification Pending' "
+"and is no longer shown as confirmed."
+msgstr ""
+"सामग्री बदलने के कारण यह योजना फिर 'सत्यापन लंबित' पर है और अब पुष्ट के रूप "
+"में नहीं दिखाई जाएगी।"
+
+#: apps/schemes/admin.py:122
+#, python-format
+msgid "%(n)s scheme(s) moved to '%(s)s'."
+msgstr "%(n)s योजना(एँ) '%(s)s' में भेजी गईं।"
+
+#: apps/schemes/admin.py:124
+msgid "1. Submit for verification"
+msgstr "1. सत्यापन के लिए भेजें"
+
+#: apps/schemes/admin.py:127
+msgid "2. Mark as VERIFIED (checks the verification checklist)"
+msgstr "2. सत्यापित चिह्नित करें (सत्यापन सूची जाँची जाती है)"
+
+#: apps/schemes/admin.py:130
+msgid "3. PUBLISH verified schemes"
+msgstr "3. सत्यापित योजनाएँ प्रकाशित करें"
+
+#: apps/schemes/admin.py:133
+msgid "Close (applications ended / scheme discontinued)"
+msgstr "बंद करें (आवेदन समाप्त / योजना बंद)"
+
+#: apps/schemes/admin.py:136
+msgid "Send back to Draft"
+msgstr "वापस ड्राफ्ट में भेजें"
+
+#: apps/schemes/admin.py:139
+msgid "Archive (hide from citizens)"
+msgstr "संग्रहित करें (नागरिकों से छिपाएँ)"
+
+#: apps/schemes/admin.py:142
+msgid "Restore archived scheme to Draft"
+msgstr "संग्रहित योजना को ड्राफ्ट में वापस लाएँ"
+
+#: apps/schemes/models.py:21
+msgid "Central Government"
+msgstr "केंद्र सरकार"
+
+#: apps/schemes/models.py:22
+msgid "State Government"
+msgstr "राज्य सरकार"
+
+#: apps/schemes/models.py:23
+msgid "Union Territory"
+msgstr "केंद्र शासित प्रदेश"
+
+#: apps/schemes/models.py:27
+msgid "Draft"
+msgstr "ड्राफ्ट"
+
+#: apps/schemes/models.py:28 templates/schemes/_status_badge.html:3
+#: templates/schemes/detail.html:9
+msgid "Verification Pending"
+msgstr "सत्यापन लंबित"
+
+#: apps/schemes/models.py:29 templates/schemes/detail.html:17
+msgid "Verified"
+msgstr "सत्यापित"
+
+#: apps/schemes/models.py:30
+msgid "Published"
+msgstr "प्रकाशित"
+
+#: apps/schemes/models.py:31 templates/schemes/_status_badge.html:2
+msgid "Closed"
+msgstr "बंद"
+
+#: apps/schemes/models.py:32
+msgid "Archived"
+msgstr "संग्रहित"
+
+#: apps/schemes/models.py:78
+msgid "State or Union Territory is required for state-level bodies."
+msgstr "राज्य-स्तरीय निकायों के लिए राज्य या केंद्र शासित प्रदेश आवश्यक है।"
+
+#: apps/schemes/models.py:80
+msgid "Leave state empty for Central Government bodies."
+msgstr "केंद्र सरकार के निकायों के लिए राज्य खाली छोड़ें।"
+
+#: apps/schemes/models.py:98
+msgid "Applications open"
+msgstr "आवेदन खुले हैं"
+
+#: apps/schemes/models.py:99
+msgid "Applications closed"
+msgstr "आवेदन बंद हैं"
+
+#: apps/schemes/models.py:100
+msgid "Opening soon"
+msgstr "जल्द खुलेंगे"
+
+#: apps/schemes/models.py:101
+msgid "Seasonal / periodic windows"
+msgstr "मौसमी / समय-समय पर खुलने वाली अवधि"
+
+#: apps/schemes/models.py:102
+msgid "Not confirmed - check the official portal"
+msgstr "पुष्ट नहीं - आधिकारिक पोर्टल देखें"
+
+#: apps/schemes/models.py:174
+msgid "Leave state empty for Central Government schemes."
+msgstr "केंद्र सरकार की योजनाओं के लिए राज्य खाली छोड़ें।"
+
+#: apps/schemes/models.py:176
+msgid "State or Union Territory is required for state-level schemes."
+msgstr "राज्य-स्तरीय योजनाओं के लिए राज्य या केंद्र शासित प्रदेश आवश्यक है।"
+
+#: apps/schemes/models.py:211
+msgid "The source must belong to the same scheme."
+msgstr "स्रोत उसी योजना का होना चाहिए।"
+
+#: apps/schemes/models.py:237
+msgid "Official portal"
+msgstr "आधिकारिक पोर्टल"
+
+#: apps/schemes/models.py:238
+msgid "Guidelines / operational guidelines"
+msgstr "दिशानिर्देश / परिचालन दिशानिर्देश"
+
+#: apps/schemes/models.py:239
+msgid "Government Resolution (GR)"
+msgstr "शासन निर्णय (जीआर)"
+
+#: apps/schemes/models.py:240
+msgid "Notification / circular"
+msgstr "अधिसूचना / परिपत्र"
+
+#: apps/schemes/models.py:241
+msgid "Official FAQ"
+msgstr "आधिकारिक सामान्य प्रश्न (FAQ)"
+
+#: apps/schemes/models.py:242
+msgid "Press Information Bureau / official release"
+msgstr "प्रेस सूचना ब्यूरो / आधिकारिक विज्ञप्ति"
+
+#: apps/schemes/models.py:243
+msgid "Parliament reply"
+msgstr "संसद का उत्तर"
+
+#: apps/schemes/models.py:244
+msgid "Other official document"
+msgstr "अन्य आधिकारिक दस्तावेज़"
+
+#: apps/schemes/models.py:262
+msgid "New scheme"
+msgstr "नई योजना"
+
+#: apps/schemes/models.py:263
+msgid "Scheme changed"
+msgstr "योजना में बदलाव"
+
+#: apps/schemes/models.py:264 templates/schemes/detail.html:21
+msgid "Deadline"
+msgstr "अंतिम तिथि"
+
+#: apps/schemes/models.py:265
+msgid "Scheme closed"
+msgstr "योजना बंद"
+
+#: apps/schemes/rules.py:8
+msgid "equals"
+msgstr "बराबर है"
+
+#: apps/schemes/rules.py:8
+msgid "does not equal"
+msgstr "बराबर नहीं है"
+
+#: apps/schemes/rules.py:8
+msgid "is one of"
+msgstr "इनमें से एक है"
+
+#: apps/schemes/rules.py:8
+msgid "is none of"
+msgstr "इनमें से कोई नहीं है"
+
+#: apps/schemes/rules.py:9
+msgid "at least"
+msgstr "कम से कम"
+
+#: apps/schemes/rules.py:9
+msgid "at most"
+msgstr "अधिकतम"
+
+#: apps/schemes/rules.py:9
+msgid "between (inclusive)"
+msgstr "के बीच (दोनों सीमाएँ सहित)"
+
+#: apps/schemes/rules.py:9
+msgid "manual check (cannot be automated)"
+msgstr "हाथ से जाँच (स्वचालित नहीं हो सकती)"
+
+#: apps/schemes/rules.py:17
+msgid "Other condition (manual check)"
+msgstr "अन्य शर्त (हाथ से जाँच)"
+
+#: apps/schemes/rules.py:30
+msgid ""
+"Use field 'Other condition' together with operator 'manual check' (and no "
+"other combination)."
+msgstr ""
+"फ़ील्ड 'अन्य शर्त' के साथ केवल ऑपरेटर 'हाथ से जाँच' का उपयोग करें (कोई और "
+"जोड़ी नहीं)।"
+
+#: apps/schemes/rules.py:34
+msgid ""
+"Numeric fields support: equals, does not equal, at least, at most, between."
+msgstr ""
+"संख्यात्मक फ़ील्ड में ये चलते हैं: बराबर है, बराबर नहीं है, कम से कम, "
+"अधिकतम, के बीच।"
+
+#: apps/schemes/rules.py:37
+msgid "'Between' needs a list of two numbers, smallest first, e.g. [21, 60]."
+msgstr "'के बीच' के लिए दो संख्याओं की सूची चाहिए, पहले छोटी, जैसे [21, 60]।"
+
+#: apps/schemes/rules.py:39
+msgid "This operator needs a single number."
+msgstr "इस ऑपरेटर के लिए एक संख्या चाहिए।"
+
+#: apps/schemes/rules.py:46
+msgid "This operator needs a non-empty list of values."
+msgstr "इस ऑपरेटर के लिए मानों की खाली न होने वाली सूची चाहिए।"
+
+#: apps/schemes/rules.py:49
+msgid "Choice fields support: equals, does not equal, is one of, is none of."
+msgstr ""
+"विकल्प वाले फ़ील्ड में ये चलते हैं: बराबर है, बराबर नहीं है, इनमें से एक है,"
+" इनमें से कोई नहीं है।"
+
+#: apps/schemes/rules.py:52
+#, python-format
+msgid "Unknown value(s) for this field: %(bad)s. Allowed: %(ok)s"
+msgstr "इस फ़ील्ड के लिए अज्ञात मान: %(bad)s। अनुमत: %(ok)s"
+
+#: apps/schemes/rules.py:54
+msgid "Unknown rule field."
+msgstr "अज्ञात नियम फ़ील्ड।"
+
+#: apps/schemes/validators.py:23
+msgid ""
+"Only official government websites (.gov.in, .nic.in or an approved "
+"government domain) are allowed."
+msgstr ""
+"केवल आधिकारिक सरकारी वेबसाइटें (.gov.in, .nic.in या स्वीकृत सरकारी डोमेन) "
+"अनुमत हैं।"
 
 #: templates/404.html:2 templates/404.html:3
 msgid "Page not found"
@@ -1436,7 +1840,7 @@ msgstr "होम पर वापस जाएँ"
 
 #: templates/accounts/delete_account.html:2
 #: templates/accounts/delete_account.html:4
-#: templates/profiles/dashboard.html:18
+#: templates/profiles/dashboard.html:25
 msgid "Delete my account"
 msgstr "मेरा खाता हटाएँ"
 
@@ -1548,7 +1952,7 @@ msgstr ""
 "आपकी आयु, आय, व्यवसाय, शिक्षा और पात्रता के आधार पर केंद्र और राज्य सरकार की"
 " योजनाएँ खोजने का एक ही मंच।"
 
-#: templates/core/home.html:10
+#: templates/core/home.html:10 templates/profiles/dashboard.html:22
 msgid "CHECK MY ELIGIBILITY"
 msgstr "मेरी पात्रता जाँचें"
 
@@ -1588,15 +1992,21 @@ msgstr "प्रोफ़ाइल से आवेदन तक पाँच �
 msgid "Clear eligibility indicators"
 msgstr "पात्रता के स्पष्ट संकेत"
 
-#: templates/core/home.html:46
+#: templates/core/home.html:46 templates/eligibility/_status_badge.html:1
+#: templates/eligibility/results.html:11 templates/eligibility/results.html:22
+#: templates/profiles/dashboard.html:17
 msgid "Eligible"
 msgstr "पात्र"
 
-#: templates/core/home.html:47
+#: templates/core/home.html:47 templates/eligibility/_status_badge.html:1
+#: templates/eligibility/results.html:12 templates/eligibility/results.html:23
+#: templates/profiles/dashboard.html:18
 msgid "Possibly eligible"
 msgstr "संभवतः पात्र"
 
-#: templates/core/home.html:48
+#: templates/core/home.html:48 templates/eligibility/_status_badge.html:1
+#: templates/eligibility/results.html:13 templates/eligibility/results.html:24
+#: templates/profiles/dashboard.html:19
 msgid "Not eligible"
 msgstr "पात्र नहीं"
 
@@ -1680,6 +2090,170 @@ msgstr ""
 #, python-format
 msgid "Notice version: %(v)s"
 msgstr "सूचना संस्करण: %(v)s"
+
+#: templates/eligibility/_condition.html:3
+#: templates/eligibility/detail.html:21 templates/schemes/detail.html:17
+#: templates/schemes/detail.html:19
+msgid "optional"
+msgstr "वैकल्पिक"
+
+#: templates/eligibility/_condition.html:4
+msgid "Your answer"
+msgstr "आपका उत्तर"
+
+#: templates/eligibility/_condition.html:6
+msgid ""
+"This question appears in your profile only for certain answers (for example,"
+" land details are asked only of farmers). If it applies to you, change the "
+"related answer first."
+msgstr ""
+"यह प्रश्न आपकी प्रोफ़ाइल में केवल कुछ उत्तरों पर दिखता है (जैसे, भूमि का "
+"विवरण केवल किसानों से पूछा जाता है)। यदि यह आप पर लागू होता है तो पहले "
+"संबंधित उत्तर बदलें।"
+
+#: templates/eligibility/_condition.html:7
+#, python-format
+msgid "Update: %(l)s"
+msgstr "अपडेट करें: %(l)s"
+
+#: templates/eligibility/_disclaimer.html:1
+msgid ""
+"This is a preliminary self-check based on your profile answers and the "
+"scheme details Jan Sahayak has verified. It is not an official government "
+"decision. Only the official authority can approve an application."
+msgstr ""
+"यह आपकी प्रोफ़ाइल के उत्तरों और जन सहायक द्वारा सत्यापित योजना विवरण पर "
+"आधारित एक प्रारंभिक स्व-जाँच है। यह कोई आधिकारिक सरकारी निर्णय नहीं है। "
+"आवेदन को केवल आधिकारिक प्राधिकरण ही स्वीकृत कर सकता है।"
+
+#: templates/eligibility/detail.html:10
+msgid "Why this result?"
+msgstr "यह परिणाम क्यों?"
+
+#: templates/eligibility/detail.html:11 templates/eligibility/results.html:8
+msgid "Complete my profile"
+msgstr "मेरी प्रोफ़ाइल पूरी करें"
+
+#: templates/eligibility/detail.html:11
+msgid "a complete profile gives clearer results."
+msgstr "पूरी प्रोफ़ाइल से परिणाम अधिक स्पष्ट मिलते हैं।"
+
+#: templates/eligibility/detail.html:13
+msgid "Conditions you do not meet"
+msgstr "वे शर्तें जो आप पूरी नहीं करते"
+
+#: templates/eligibility/detail.html:14
+msgid "Information we still need"
+msgstr "जो जानकारी हमें अभी चाहिए"
+
+#: templates/eligibility/detail.html:15
+msgid "Conditions you must confirm yourself"
+msgstr "वे शर्तें जिन्हें आपको स्वयं पक्का करना है"
+
+#: templates/eligibility/detail.html:16
+msgid "Conditions not yet confirmed from official sources"
+msgstr "वे शर्तें जो अभी आधिकारिक स्रोतों से पुष्ट नहीं हैं"
+
+#: templates/eligibility/detail.html:16
+msgid "We did not use these to decide your result."
+msgstr "आपका परिणाम तय करने में हमने इनका उपयोग नहीं किया।"
+
+#: templates/eligibility/detail.html:17
+msgid "Conditions you meet"
+msgstr "वे शर्तें जो आप पूरी करते हैं"
+
+#: templates/eligibility/detail.html:19 templates/schemes/detail.html:19
+msgid "Documents required"
+msgstr "आवश्यक दस्तावेज़"
+
+#: templates/eligibility/detail.html:20
+msgid ""
+"Having a document does not mean you are eligible. This list only helps you "
+"prepare."
+msgstr ""
+"किसी दस्तावेज़ का होना यह नहीं दर्शाता कि आप पात्र हैं। यह सूची केवल तैयारी "
+"में मदद करती है।"
+
+#: templates/eligibility/detail.html:22
+msgid "In your profile"
+msgstr "आपकी प्रोफ़ाइल में है"
+
+#: templates/eligibility/detail.html:22
+msgid "Not ticked in your profile"
+msgstr "आपकी प्रोफ़ाइल में चुना नहीं गया"
+
+#: templates/eligibility/detail.html:22
+msgid "Check yourself"
+msgstr "स्वयं जाँचें"
+
+#: templates/eligibility/detail.html:24 templates/schemes/detail.html:18
+msgid "Benefits"
+msgstr "लाभ"
+
+#: templates/eligibility/detail.html:25 templates/schemes/detail.html:24
+msgid "Official links"
+msgstr "आधिकारिक लिंक"
+
+#: templates/eligibility/detail.html:27 templates/schemes/detail.html:26
+msgid "Go to the official website"
+msgstr "आधिकारिक वेबसाइट पर जाएँ"
+
+#: templates/eligibility/detail.html:28 templates/schemes/detail.html:27
+msgid "Official guidelines"
+msgstr "आधिकारिक दिशानिर्देश"
+
+#: templates/eligibility/detail.html:29
+msgid "Full scheme details"
+msgstr "योजना का पूरा विवरण"
+
+#: templates/eligibility/detail.html:31 templates/eligibility/results.html:16
+msgid "Recalculate eligibility"
+msgstr "पात्रता की फिर से गणना करें"
+
+#: templates/eligibility/detail.html:31 templates/eligibility/results.html:17
+msgid "Update my profile"
+msgstr "मेरी प्रोफ़ाइल अपडेट करें"
+
+#: templates/eligibility/detail.html:32 templates/eligibility/results.html:18
+#, python-format
+msgid "Last calculated: %(d)s"
+msgstr "अंतिम गणना: %(d)s"
+
+#: templates/eligibility/results.html:4
+msgid "Your eligibility check"
+msgstr "आपकी पात्रता जाँच"
+
+#: templates/eligibility/results.html:5
+msgid ""
+"Based on your saved profile and the schemes we have verified and published."
+msgstr ""
+"आपकी सहेजी गई प्रोफ़ाइल और हमारे द्वारा सत्यापित व प्रकाशित योजनाओं पर "
+"आधारित।"
+
+#: templates/eligibility/results.html:8
+msgid ""
+"Your profile is not complete, so many results will say Possibly eligible."
+msgstr "आपकी प्रोफ़ाइल अधूरी है, इसलिए कई परिणाम \"संभवतः पात्र\" दिखेंगे।"
+
+#: templates/eligibility/results.html:21 templates/profiles/dashboard.html:21
+msgid "There are no published schemes to check yet."
+msgstr "जाँचने के लिए अभी कोई प्रकाशित योजना नहीं है।"
+
+#: templates/eligibility/results.html:23
+msgid ""
+"Some information is missing, unclear or still to be confirmed. Open a scheme"
+" to see exactly what."
+msgstr ""
+"कुछ जानकारी अधूरी, अस्पष्ट या पुष्टि के लिए बाकी है। ठीक क्या है यह देखने के"
+" लिए योजना खोलें।"
+
+#: templates/eligibility/results.html:24
+msgid ""
+"You do not meet a verified mandatory condition. If an answer in your profile"
+" is wrong, fix it and recalculate."
+msgstr ""
+"आप एक सत्यापित अनिवार्य शर्त पूरी नहीं करते। यदि आपकी प्रोफ़ाइल का कोई उत्तर"
+" गलत है तो उसे सुधारें और फिर से गणना करें।"
 
 #: templates/partials/_footer.html:5
 msgid "A free platform to help citizens find government schemes."
@@ -1768,19 +2342,16 @@ msgstr "मेरी प्रोफ़ाइल जारी रखें"
 msgid "Your eligibility results"
 msgstr "आपके पात्रता परिणाम"
 
-#: templates/profiles/dashboard.html:15
-msgid ""
-"Results will appear here once the eligibility engine is ready. A complete "
-"profile makes them accurate."
-msgstr ""
-"पात्रता इंजन तैयार होने पर परिणाम यहाँ दिखेंगे। पूरी प्रोफ़ाइल से परिणाम "
-"सटीक होते हैं।"
+#: templates/profiles/dashboard.html:20
+#, python-format
+msgid "Checked against %(n)s verified and published schemes."
+msgstr "%(n)s सत्यापित और प्रकाशित योजनाओं के विरुद्ध जाँचा गया।"
 
-#: templates/profiles/dashboard.html:16
+#: templates/profiles/dashboard.html:23
 msgid "Account and privacy"
 msgstr "खाता और गोपनीयता"
 
-#: templates/profiles/dashboard.html:17
+#: templates/profiles/dashboard.html:24
 msgid "Download my data"
 msgstr "मेरी जानकारी डाउनलोड करें"
 
@@ -1840,3 +2411,155 @@ msgstr "प्रोफ़ाइल सहेजें"
 #: templates/profiles/step.html:40
 msgid "Save and continue"
 msgstr "सहेजें और आगे बढ़ें"
+
+#: templates/schemes/_status_badge.html:1
+msgid "Verified and published"
+msgstr "सत्यापित और प्रकाशित"
+
+#: templates/schemes/detail.html:9
+msgid ""
+"This information has NOT been fully confirmed against official sources. Do "
+"not rely on it - check the official links below before taking any action."
+msgstr ""
+"इस जानकारी की आधिकारिक स्रोतों से पूरी पुष्टि नहीं हुई है। इस पर भरोसा न "
+"करें - कोई भी कदम उठाने से पहले नीचे दिए आधिकारिक लिंक देखें।"
+
+#: templates/schemes/detail.html:10
+msgid "This scheme is closed."
+msgstr "यह योजना बंद है।"
+
+#: templates/schemes/detail.html:10
+msgid "It is shown for information only."
+msgstr "यह केवल जानकारी के लिए दिखाई गई है।"
+
+#: templates/schemes/detail.html:11
+#, python-format
+msgid "Checked against official sources on %(d)s."
+msgstr "आधिकारिक स्रोतों से %(d)s को जाँची गई।"
+
+#: templates/schemes/detail.html:11
+msgid ""
+"Rules can change - always confirm on the official website before you apply."
+msgstr ""
+"नियम बदल सकते हैं - आवेदन से पहले हमेशा आधिकारिक वेबसाइट पर पुष्टि करें।"
+
+#: templates/schemes/detail.html:12
+msgid ""
+"A full Hindi translation of this page is not available yet; English text is "
+"shown where Hindi is missing."
+msgstr ""
+"इस पेज का पूरा हिन्दी अनुवाद अभी उपलब्ध नहीं है; जहाँ हिन्दी नहीं है वहाँ "
+"अंग्रेज़ी पाठ दिखाया गया है।"
+
+#: templates/schemes/detail.html:14
+msgid "About the scheme"
+msgstr "योजना के बारे में"
+
+#: templates/schemes/detail.html:15
+msgid "Who is it for?"
+msgstr "यह किसके लिए है?"
+
+#: templates/schemes/detail.html:16
+msgid "Eligibility conditions"
+msgstr "पात्रता की शर्तें"
+
+#: templates/schemes/detail.html:17
+msgid "Unconfirmed"
+msgstr "अपुष्ट"
+
+#: templates/schemes/detail.html:20
+msgid "How to apply"
+msgstr "आवेदन कैसे करें"
+
+#: templates/schemes/detail.html:21
+msgid "Application status"
+msgstr "आवेदन की स्थिति"
+
+#: templates/schemes/detail.html:22
+msgid "Department"
+msgstr "विभाग"
+
+#: templates/schemes/detail.html:28
+msgid "Sources we checked"
+msgstr "हमने ये स्रोत जाँचे"
+
+#: templates/schemes/detail.html:28
+msgid "read on"
+msgstr "पढ़ा गया"
+
+#: templates/schemes/detail.html:29
+msgid "Updates"
+msgstr "अपडेट"
+
+#: templates/schemes/list.html:5
+msgid ""
+"Only schemes checked against official government sources are shown as "
+"confirmed."
+msgstr ""
+"केवल वे योजनाएँ पुष्ट के रूप में दिखाई जाती हैं जिनकी जाँच आधिकारिक सरकारी "
+"स्रोतों से हुई है।"
+
+#: templates/schemes/list.html:7
+#, python-format
+msgid ""
+"Confirmed schemes in our database: %(n)s. This is not a complete list of all"
+" government schemes."
+msgstr ""
+"हमारे डेटाबेस में पुष्ट योजनाएँ: %(n)s। यह सभी सरकारी योजनाओं की पूरी सूची "
+"नहीं है।"
+
+#: templates/schemes/list.html:9
+msgid "Search schemes"
+msgstr "योजनाएँ खोजें"
+
+#: templates/schemes/list.html:10
+msgid "Government level"
+msgstr "सरकार का स्तर"
+
+#: templates/schemes/list.html:10
+msgid "All levels"
+msgstr "सभी स्तर"
+
+#: templates/schemes/list.html:11
+msgid "State"
+msgstr "राज्य"
+
+#: templates/schemes/list.html:11
+msgid "All States / UTs"
+msgstr "सभी राज्य / केंद्र शासित प्रदेश"
+
+#: templates/schemes/list.html:12
+msgid "All categories"
+msgstr "सभी श्रेणियाँ"
+
+#: templates/schemes/list.html:13
+msgid "Search"
+msgstr "खोजें"
+
+#: templates/schemes/list.html:13
+msgid "Clear"
+msgstr "साफ़ करें"
+
+#: templates/schemes/list.html:16
+msgid "Confirmed schemes"
+msgstr "पुष्ट योजनाएँ"
+
+#: templates/schemes/list.html:18
+msgid "Under verification - not yet confirmed"
+msgstr "सत्यापन में - अभी पुष्ट नहीं"
+
+#: templates/schemes/list.html:19
+msgid ""
+"These schemes are listed so you know they exist, but their details have NOT "
+"been fully confirmed from official sources. Do not rely on them - always "
+"check the official website."
+msgstr ""
+"ये योजनाएँ इसलिए सूचीबद्ध हैं कि आपको इनके अस्तित्व की जानकारी हो, पर इनके "
+"ब्योरे की आधिकारिक स्रोतों से पूरी पुष्टि नहीं हुई है। इन पर भरोसा न करें - "
+"हमेशा आधिकारिक वेबसाइट देखें।"
+
+#: templates/schemes/list.html:22
+msgid ""
+"No schemes match your search yet. Our verified database is still growing."
+msgstr ""
+"आपकी खोज से अभी कोई योजना नहीं मिली। हमारा सत्यापित डेटाबेस अभी बढ़ रहा है।"

@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.views.generic import TemplateView
-from .pages import HOME_CATEGORIES, HOW_IT_WORKS, OFFICIAL_SOURCES, SCHEME_DETAIL
+from .pages import HOME_CATEGORIES, HOW_IT_WORKS, OFFICIAL_SOURCES
 
 
 class HomeView(TemplateView):
@@ -19,10 +19,3 @@ class PageView(TemplateView):
 
     def get_context_data(self, **kw):
         return super().get_context_data(page=self.page, official_sources=OFFICIAL_SOURCES, policy_version=settings.PRIVACY_POLICY_VERSION, **kw)
-
-
-class SchemeDetailView(TemplateView):
-    template_name = "core/placeholder.html"      # replaced by the real scheme page in Phase 4
-
-    def get_context_data(self, **kw):               # kw already contains `slug` from the URL
-        return super().get_context_data(page=SCHEME_DETAIL, **kw)
